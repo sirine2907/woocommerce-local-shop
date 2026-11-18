@@ -1,0 +1,68 @@
+@use 'tokens' as *;
+
+// Plain pages: About, Contact, Cart, Checkout, My account.
+.page {
+	max-width: 1280px;
+	margin-inline: auto;
+	padding: clamp(28px, 5vw, 72px) $gutter clamp(56px, 8vw, 120px);
+}
+
+.page__title {
+	margin-bottom: clamp(20px, 3vw, 40px);
+	font-size: clamp(2.6rem, 6vw, 5.5rem);
+	@include display;
+	letter-spacing: -0.055em;
+}
+
+.page__content {
+	max-width: 70ch;
+	font-size: 15px;
+	line-height: 1.65;
+
+	p + p {
+		margin-top: 1em;
+	}
+
+	a:not(.button, .btn) {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+}
+
+// Cart, checkout and account use the full width.
+.woocommerce-cart .page__content,
+.woocommerce-checkout .page__content,
+.woocommerce-account .page__content {
+	max-width: none;
+}
+
+// Store notices from WooCommerce.
+.woocommerce-message,
+.woocommerce-info,
+.woocommerce-error {
+	margin: 0 0 20px;
+	padding: 14px 18px;
+	border: 1px solid $line;
+	border-left: 3px solid $accent;
+	border-radius: 3px;
+	background: $white;
+	font-size: 13px;
+	list-style: none;
+
+	&::before {
+		display: none;
+	}
+
+	.button {
+		float: right;
+		margin-left: 16px;
+		padding: 6px 14px;
+		border-radius: 2px;
+		background: $ink;
+		color: $white;
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+}

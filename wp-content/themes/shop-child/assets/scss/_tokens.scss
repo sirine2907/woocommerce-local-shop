@@ -1,2 +1,39 @@
-// Design tokens (colours, type scale, radius, spacing).
-// Empty on purpose: they get filled in from the Dribbble reference.
+// Design tokens, taken from the Dribbble "Ecommerce Landing Page" reference:
+// near-white paper, black ink, one hot red-orange accent, pastel product tiles.
+
+$ink: #0e0e0e;
+$paper: #f4f4f3;
+$panel: #fafaf9;
+$white: #fff;
+$muted: #6a6a68;
+$line: rgba(14, 14, 14, 0.14);
+$accent: #e8421e;
+$accent-dark: #c93414;
+
+$font: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+// Set in :root so it can also be used inside calc().
+$gutter: var(--gutter);
+$gap: clamp(10px, 1.4vw, 20px);
+$max: 1760px;
+
+$bp-md: 760px;
+$bp-lg: 1100px;
+
+@mixin display {
+	font-weight: 500;
+	letter-spacing: -0.045em;
+	line-height: 0.98;
+}
+
+@mixin small {
+	font-size: 12px;
+	line-height: 1.55;
+	color: $muted;
+}
+
+@mixin down($bp) {
+	@media (max-width: #{$bp - 1px}) {
+		@content;
+	}
+}

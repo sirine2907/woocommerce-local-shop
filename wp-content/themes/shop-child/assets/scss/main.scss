@@ -1,2 +1,8 @@
-// Entry point. Partials get added here as the design is built.
-@use 'tokens';
+// Entry point. Each partial pulls in the design tokens itself.
+@use 'base';
+@use 'photo';
+@use 'header';
+@use 'home';
+@use 'product';
+@use 'footer';
+@use 'pages';
