@@ -1,0 +1,8 @@
+# local WordPress install, wp-cli, scratch files
+.local/
+
+# build and tooling
+node_modules/
+vendor/
+*.log
+.DS_Store
