@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<ruleset name="Local Shop">
+	<description>WordPress coding standards for the theme and plugin.</description>
+
+	<file>wp-content/themes/shop-child</file>
+	<file>wp-content/plugins</file>
+
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/assets/css/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="ps"/>
+
+	<rule ref="WordPress"/>
+
+	<config name="minimum_wp_version" value="6.5"/>
+
+	<rule ref="PHPCompatibilityWP"/>
+	<config name="testVersion" value="8.2-"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="shop-child"/>
+				<element value="shop-extras"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="shop_child"/>
+				<element value="SHOP_CHILD"/>
+				<element value="shop_extras"/>
+				<element value="SHOP_EXTRAS"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>
