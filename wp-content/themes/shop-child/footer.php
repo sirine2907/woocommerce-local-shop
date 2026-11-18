@@ -1,0 +1,89 @@
+<?php
+/**
+ * Site footer: note, link columns and the big wordmark again.
+ *
+ * @package Shop_Child
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+$cart_url = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : '';
+?>
+</main>
+
+<footer class="site-footer">
+	<div class="site-footer__grid">
+		<p class="site-footer__note">
+			<?php esc_html_e( "Don't let misinformation steer you wrong. We separate fact from fiction to help you understand what really works for your skin.", 'shop-child' ); ?>
+		</p>
+
+		<div class="site-footer__cols">
+			<div>
+				<h2><?php esc_html_e( 'Shop', 'shop-child' ); ?></h2>
+				<ul>
+					<?php if ( function_exists( 'wc_get_page_permalink' ) ) : ?>
+						<li><a href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><?php esc_html_e( 'All products', 'shop-child' ); ?></a></li>
+					<?php endif; ?>
+					<?php
+					$shop_foot_cats = get_terms(
+						array(
+							'taxonomy'   => 'product_cat',
+							'hide_empty' => true,
+							'exclude'    => array( (int) get_option( 'default_product_cat' ) ),
+						)
+					);
+					if ( ! is_wp_error( $shop_foot_cats ) ) :
+						foreach ( $shop_foot_cats as $shop_foot_cat ) :
+							?>
+							<li><a href="<?php echo esc_url( get_term_link( $shop_foot_cat ) ); ?>"><?php echo esc_html( $shop_foot_cat->name ); ?></a></li>
+							<?php
+						endforeach;
+					endif;
+					?>
+				</ul>
+			</div>
+
+			<div>
+				<h2><?php esc_html_e( 'Help', 'shop-child' ); ?></h2>
+				<ul>
+					<?php if ( $cart_url ) : ?>
+						<li><a href="<?php echo esc_url( $cart_url ); ?>"><?php esc_html_e( 'Your bag', 'shop-child' ); ?></a></li>
+						<li><a href="<?php echo esc_url( wc_get_checkout_url() ); ?>"><?php esc_html_e( 'Checkout', 'shop-child' ); ?></a></li>
+						<li><a href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>"><?php esc_html_e( 'My account', 'shop-child' ); ?></a></li>
+					<?php endif; ?>
+					<?php
+					foreach ( array( 'about', 'contact' ) as $shop_slug ) :
+						$shop_page = get_page_by_path( $shop_slug );
+						if ( $shop_page ) :
+							?>
+							<li><a href="<?php echo esc_url( get_permalink( $shop_page ) ); ?>"><?php echo esc_html( get_the_title( $shop_page ) ); ?></a></li>
+							<?php
+						endif;
+					endforeach;
+					?>
+				</ul>
+			</div>
+
+			<div>
+				<h2><?php esc_html_e( 'Visit us', 'shop-child' ); ?></h2>
+				<ul>
+					<li><?php esc_html_e( 'Sousse, Tunisia', 'shop-child' ); ?></li>
+					<li><a href="tel:+21600000000">+216 00 000 000</a></li>
+					<li><a href="mailto:hello@example.test">hello@example.test</a></li>
+					<li><?php esc_html_e( 'Cash on delivery, all of Tunisia', 'shop-child' ); ?></li>
+				</ul>
+			</div>
+		</div>
+	</div>
+
+	<div class="site-footer__brand">
+		<p class="site-footer__tag"><?php esc_html_e( 'Tips for eco-friendly skincare', 'shop-child' ); ?></p>
+		<p class="site-wordmark site-wordmark--footer"><?php echo esc_html( shop_child_wordmark() ); ?></p>
+	</div>
+</footer>
+
+<?php wp_footer(); ?>
+</body>
+</html>
