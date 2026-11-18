@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+	
+<defs>
+	<linearGradient id="glass" gradientUnits="userSpaceOnUse" x1="200" x2="600" y1="0" y2="0">
+		<stop offset="0" stop-color="#d3cbef"/>
+		<stop offset="0.3" stop-color="#ffffff" stop-opacity="0.6"/>
+		<stop offset="0.55" stop-color="#d3cbef"/>
+		<stop offset="1" stop-color="#d3cbef"/>
+	</linearGradient>
+	<radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5">
+		<stop offset="0" stop-color="#000" stop-opacity="0.22"/>
+		<stop offset="1" stop-color="#000" stop-opacity="0"/>
+	</radialGradient>
+</defs>
+	
+	
+		<ellipse cx="400" cy="905" rx="230" ry="26" fill="url(#shadow)"/>
+		<rect x="355" y="120" width="90" height="190" rx="45" fill="#f4f2fb"/>
+		<rect x="325" y="290" width="150" height="90" rx="10" fill="#f4f2fb"/>
+		<rect x="325" y="290" width="150" height="90" rx="10" fill="#000" opacity="0.06"/>
+		<rect x="345" y="370" width="110" height="60" fill="url(#glass)"/>
+		<path d="M345 420 Q250 440 250 520 L250 860 Q250 900 290 900 L510 900 Q550 900 550 860 L550 520 Q550 440 455 420 Z" fill="url(#glass)"/>
+		<rect x="290" y="570" width="220" height="230" rx="10" fill="#fff" opacity="0.55"/><text x="314" y="626" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="24" letter-spacing="1.5" fill="#e8421e">ANTI-AGING</text><text x="314" y="656" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="24" letter-spacing="1.5" fill="#e8421e">SERUM</text><rect x="314" y="690" width="154" height="6" rx="3" fill="#e8421e" opacity="0.55"/><rect x="314" y="712" width="110" height="6" rx="3" fill="#e8421e" opacity="0.55"/><rect x="314" y="734" width="154" height="6" rx="3" fill="#e8421e" opacity="0.55"/><rect x="314" y="756" width="110" height="6" rx="3" fill="#e8421e" opacity="0.55"/><rect x="314" y="778" width="154" height="6" rx="3" fill="#e8421e" opacity="0.55"/>
+</svg>

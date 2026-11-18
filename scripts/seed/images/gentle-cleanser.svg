@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+	
+<defs>
+	<linearGradient id="glass" gradientUnits="userSpaceOnUse" x1="200" x2="600" y1="0" y2="0">
+		<stop offset="0" stop-color="#d3dabb"/>
+		<stop offset="0.3" stop-color="#ffffff" stop-opacity="0.6"/>
+		<stop offset="0.55" stop-color="#d3dabb"/>
+		<stop offset="1" stop-color="#d3dabb"/>
+	</linearGradient>
+	<radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5">
+		<stop offset="0" stop-color="#000" stop-opacity="0.22"/>
+		<stop offset="1" stop-color="#000" stop-opacity="0"/>
+	</radialGradient>
+</defs>
+	
+	
+		<ellipse cx="400" cy="905" rx="220" ry="26" fill="url(#shadow)"/>
+		<rect x="355" y="230" width="90" height="120" rx="14" fill="#f1f3e6"/>
+		<path d="M440 250 L560 262 Q580 266 580 284 L580 292 L440 292 Z" fill="#f1f3e6"/>
+		<rect x="365" y="340" width="70" height="70" fill="url(#glass)"/>
+		<path d="M365 400 Q270 420 270 500 L270 860 Q270 900 310 900 L490 900 Q530 900 530 860 L530 500 Q530 420 435 400 Z" fill="url(#glass)"/>
+		<rect x="305" y="560" width="190" height="230" rx="10" fill="#fff" opacity="0.55"/><text x="329" y="616" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="24" letter-spacing="1.5" fill="#e8421e">GENTLE</text><text x="329" y="646" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="24" letter-spacing="1.5" fill="#e8421e">CLEANSER</text><rect x="329" y="680" width="133" height="6" rx="3" fill="#e8421e" opacity="0.55"/><rect x="329" y="702" width="95" height="6" rx="3" fill="#e8421e" opacity="0.55"/><rect x="329" y="724" width="133" height="6" rx="3" fill="#e8421e" opacity="0.55"/><rect x="329" y="746" width="95" height="6" rx="3" fill="#e8421e" opacity="0.55"/><rect x="329" y="768" width="133" height="6" rx="3" fill="#e8421e" opacity="0.55"/>
+</svg>

@@ -1,0 +1,12 @@
+{
+  "name": "shop-seed-art",
+  "private": true,
+  "type": "module",
+  "description": "Draws the demo product pictures used by seed-demo.php",
+  "scripts": {
+    "art": "node make-art.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.0"
+  }
+}

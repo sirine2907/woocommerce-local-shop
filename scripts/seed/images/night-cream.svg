@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+	
+<defs>
+	<linearGradient id="glass" gradientUnits="userSpaceOnUse" x1="200" x2="600" y1="0" y2="0">
+		<stop offset="0" stop-color="#dfc0b9"/>
+		<stop offset="0.3" stop-color="#ffffff" stop-opacity="0.6"/>
+		<stop offset="0.55" stop-color="#dfc0b9"/>
+		<stop offset="1" stop-color="#dfc0b9"/>
+	</linearGradient>
+	<radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5">
+		<stop offset="0" stop-color="#000" stop-opacity="0.22"/>
+		<stop offset="1" stop-color="#000" stop-opacity="0"/>
+	</radialGradient>
+</defs>
+	
+	
+		<ellipse cx="400" cy="890" rx="280" ry="26" fill="url(#shadow)"/>
+		<rect x="195" y="470" width="410" height="120" rx="26" fill="#f6ebe8"/>
+		<rect x="195" y="470" width="410" height="120" rx="26" fill="#000" opacity="0.05"/>
+		<path d="M210 590 L590 590 L590 830 Q590 880 540 880 L260 880 Q210 880 210 830 Z" fill="url(#glass)"/>
+		<rect x="260" y="625" width="280" height="200" rx="10" fill="#fff" opacity="0.55"/><text x="284" y="681" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="24" letter-spacing="1.5" fill="#e8421e">NIGHT</text><text x="284" y="711" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="24" letter-spacing="1.5" fill="#e8421e">CREAM</text><rect x="284" y="745" width="196" height="6" rx="3" fill="#e8421e" opacity="0.55"/><rect x="284" y="767" width="140" height="6" rx="3" fill="#e8421e" opacity="0.55"/><rect x="284" y="789" width="196" height="6" rx="3" fill="#e8421e" opacity="0.55"/><rect x="284" y="811" width="140" height="6" rx="3" fill="#e8421e" opacity="0.55"/><rect x="284" y="833" width="196" height="6" rx="3" fill="#e8421e" opacity="0.55"/>
+</svg>
