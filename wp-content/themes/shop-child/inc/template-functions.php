@@ -37,12 +37,12 @@ function shop_child_tint( $product ) {
  * @param string $slot  Slot name, also the file name without extension.
  * @param string $alt   Alt text for the real photo.
  * @param string $tone  Placeholder tone: warm, rose, sand, cool or deep.
- * @param string $class Extra CSS classes.
+ * @param string $extra_class Extra CSS classes.
  * @return void
  */
-function shop_child_photo( $slot, $alt = '', $tone = 'warm', $class = '' ) {
+function shop_child_photo( $slot, $alt = '', $tone = 'warm', $extra_class = '' ) {
 	$dir     = get_theme_file_path( 'assets/img/photos/' );
-	$classes = trim( 'photo ' . $class );
+	$classes = trim( 'photo ' . $extra_class );
 
 	foreach ( array( 'webp', 'jpg', 'jpeg', 'png' ) as $ext ) {
 		$file = $dir . $slot . '.' . $ext;

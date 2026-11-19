@@ -29,6 +29,19 @@
 		</properties>
 	</rule>
 
+	<!-- Template files run inside WordPress functions, their variables are not real globals. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound">
+		<exclude-pattern>*/themes/shop-child/*.php</exclude-pattern>
+		<exclude-pattern>*/template-parts/*</exclude-pattern>
+		<exclude-pattern>*/woocommerce/*</exclude-pattern>
+		<exclude-pattern>*/inc/*</exclude-pattern>
+	</rule>
+
+	<!-- The overrides in woocommerce/ must call WooCommerce's own hooks by their real names. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound">
+		<exclude-pattern>*/woocommerce/*</exclude-pattern>
+	</rule>
+
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
 		<properties>
 			<property name="prefixes" type="array">

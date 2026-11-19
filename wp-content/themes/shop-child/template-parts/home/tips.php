@@ -11,10 +11,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $tips_products = shop_child_get_products(
 	array(
-		'limit'   => 1,
-		'orderby' => 'popularity',
-		'order'   => 'DESC',
-		'offset'  => 2,
+		'limit'    => 1,
+		'orderby'  => 'meta_value_num',
+		'meta_key' => 'total_sales', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- tiny product list.
+		'order'    => 'DESC',
+		'offset'   => 2,
 	)
 );
 $tips_product  = $tips_products ? $tips_products[0] : null;

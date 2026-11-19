@@ -91,8 +91,8 @@ $title_tag      = 'single' === $detail_context ? 'h1' : 'h2';
 
 		<?php if ( $tags && ! is_wp_error( $tags ) ) : ?>
 			<ul class="detail__tags">
-				<?php foreach ( $tags as $tag ) : ?>
-					<li><?php echo esc_html( $tag->name ); ?></li>
+				<?php foreach ( $tags as $product_tag ) : ?>
+					<li><?php echo esc_html( $product_tag->name ); ?></li>
 				<?php endforeach; ?>
 			</ul>
 		<?php endif; ?>

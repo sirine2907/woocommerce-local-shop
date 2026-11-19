@@ -215,7 +215,8 @@ foreach ( $products as $data ) {
 	update_post_meta( $id, '_shop_benefits', $data['benefits'] );
 	update_post_meta( $id, '_shop_how_to_use', $data['how'] );
 	update_post_meta( $id, '_shop_key_ingredients', $data['ing'] );
-	update_post_meta( $id, 'total_sales', $data['sales'] );
+	$product->set_total_sales( $data['sales'] );
+	$product->save();
 
 	WP_CLI::log( 'added  ' . $data['slug'] . ' (#' . $id . ')' );
 }

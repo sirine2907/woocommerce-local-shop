@@ -58,3 +58,15 @@ function shop_child_add_button( $product ) {
 		'<span class="tile__add-done">' . shop_child_icon( 'check' ) . '</span>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG from shop_child_icon().
 	);
 }
+
+/**
+ * Show the Tunisian dinar as "TND" instead of the Arabic symbol, it reads better in French and English.
+ *
+ * @param string $symbol   Currency symbol.
+ * @param string $currency Currency code.
+ * @return string
+ */
+function shop_child_currency_symbol( $symbol, $currency ) {
+	return 'TND' === $currency ? 'TND' : $symbol;
+}
+add_filter( 'woocommerce_currency_symbol', 'shop_child_currency_symbol', 10, 2 );
