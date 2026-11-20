@@ -291,6 +291,10 @@ if ( ! $menu ) {
 }
 
 // Working name for the big wordmark, change it in Settings > General.
+// WooCommerce 9+ ships with "coming soon" mode on, which hides the whole shop from visitors.
+update_option( 'woocommerce_coming_soon', 'no' );
+update_option( 'woocommerce_store_pages_only', 'no' );
+
 if ( 'Local Shop' === get_option( 'blogname' ) ) {
 	update_option( 'blogname', 'Aesthetique' );
 }

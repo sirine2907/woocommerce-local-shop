@@ -22,7 +22,7 @@ if ( ! $featured_products ) {
 	return;
 }
 ?>
-<section class="featured">
+<section class="home-feature">
 	<?php
 	get_template_part(
 		'template-parts/product-detail',

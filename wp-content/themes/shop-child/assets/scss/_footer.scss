@@ -52,7 +52,7 @@
 
 .site-footer__tag {
 	flex: 0 0 auto;
-	max-width: 14ch;
+	max-width: 22ch;
 	padding: 0 0 clamp(6px, 1.4vw, 24px) $gutter;
 	@include small;
 	color: $ink;

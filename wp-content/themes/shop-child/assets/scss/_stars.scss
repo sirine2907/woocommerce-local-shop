@@ -1,0 +1,60 @@
+@use 'tokens' as *;
+
+// WooCommerce's own stylesheet (and its star icon font) is not loaded in this theme,
+// so the stars are drawn here with a mask instead.
+$star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 18l-6.4 3.6L7 14.5l-5.3-5 7.2-.9z'/%3E%3C/svg%3E");
+
+@mixin star-mask($size) {
+	-webkit-mask: $star repeat-x 0 0 / #{$size} #{$size};
+	mask: $star repeat-x 0 0 / #{$size} #{$size};
+}
+
+// Read-only rating, 5 stars wide. The inner span is as wide as the score.
+.star-rating {
+	position: relative;
+	display: block;
+	width: 80px;
+	height: 16px;
+	background: rgba(14, 14, 14, 0.16);
+	@include star-mask(16px);
+
+	span {
+		position: absolute;
+		inset: 0 auto 0 0;
+		overflow: hidden;
+		background: $accent;
+		color: transparent;
+		font-size: 0;
+	}
+}
+
+// Star picker in the review form (WooCommerce swaps the select for these links).
+p.stars {
+	margin: 0;
+
+	span {
+		display: flex;
+		gap: 4px;
+	}
+
+	a {
+		display: block;
+		width: 24px;
+		height: 24px;
+		overflow: hidden;
+		background: rgba(14, 14, 14, 0.2);
+		color: transparent;
+		font-size: 0;
+		@include star-mask(24px);
+	}
+
+	&:hover a,
+	&.selected a {
+		background: $accent;
+	}
+
+	a:hover ~ a,
+	&.selected a.active ~ a {
+		background: rgba(14, 14, 14, 0.2);
+	}
+}
