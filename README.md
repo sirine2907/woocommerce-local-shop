@@ -64,7 +64,7 @@ The same check runs on every push through GitHub Actions.
 
 - [x] Local WordPress + WooCommerce, TND currency, Tunisia-only selling, cash on delivery
 - [x] Child theme skeleton, SCSS build, PHPCS in CI
-- [ ] Storefront design (home, shop, product, cart, checkout)
-- [ ] Tunisian governorates and delivery rates per zone
+- [x] Storefront design (home, shop, product, cart, checkout, My account, order received)
+- [x] Tunisian governorates and delivery rates per zone (shop-extras plugin, edit rates in WooCommerce > Shipping)
 - [ ] French + Arabic with Polylang
 - [ ] Performance, SEO and accessibility pass
