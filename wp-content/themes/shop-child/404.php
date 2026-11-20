@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 ?>
 
-<div class="page">
+<div class="plain-page">
 	<h1 class="page__title"><?php esc_html_e( 'Page not found', 'shop-child' ); ?></h1>
 	<p><?php esc_html_e( 'That page does not exist any more. Try the shop instead.', 'shop-child' ); ?></p>
 	<?php if ( function_exists( 'wc_get_page_permalink' ) ) : ?>

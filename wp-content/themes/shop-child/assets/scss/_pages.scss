@@ -1,8 +1,8 @@
 @use 'tokens' as *;
 
 // Plain pages: About, Contact, Cart, Checkout, My account.
-.page {
-	max-width: 1280px;
+.plain-page {
+	max-width: $max;
 	margin-inline: auto;
 	padding: clamp(28px, 5vw, 72px) $gutter clamp(56px, 8vw, 120px);
 }
@@ -23,7 +23,7 @@
 		margin-top: 1em;
 	}
 
-	a:not(.button, .btn) {
+	a:not(.button, .btn, .wc-block-components-button) {
 		text-decoration: underline;
 		text-underline-offset: 3px;
 	}

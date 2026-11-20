@@ -1,0 +1,550 @@
+@use 'tokens' as *;
+
+// Cart and checkout are WooCommerce blocks, My account is the classic shortcode.
+// Both get the same look: white fields, thin lines, ink and coral buttons.
+
+$field-border: rgba(14, 14, 14, 0.22);
+
+// ---------- Buttons ----------
+@mixin button-primary {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 52px;
+	padding: 0 24px;
+	border: 0;
+	border-radius: 2px;
+	background: $accent;
+	color: $white;
+	font-family: inherit;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-decoration: none;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: background 0.2s;
+
+	&:hover,
+	&:focus-visible {
+		background: $accent-dark;
+		color: $white;
+	}
+}
+
+@mixin button-quiet {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 40px;
+	padding: 0 18px;
+	border: 1px solid $ink;
+	border-radius: 2px;
+	background: transparent;
+	color: $ink;
+	font-family: inherit;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-decoration: none;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: background 0.2s, color 0.2s;
+
+	&:hover,
+	&:focus-visible {
+		background: $ink;
+		color: $white;
+	}
+}
+
+.wp-block-woocommerce-cart,
+.wp-block-woocommerce-checkout {
+	font-size: 14px;
+	color: $ink;
+
+	// The main buttons: proceed to checkout, place order.
+	.wc-block-cart__submit-button,
+	.wc-block-components-checkout-place-order-button {
+		@include button-primary;
+		width: 100%;
+		min-height: 56px;
+		text-decoration: none;
+
+		.wc-block-components-button__text {
+			text-decoration: none;
+		}
+	}
+
+	// Smaller buttons: apply coupon and so on.
+	.wc-block-components-button:not(.is-link, .wc-block-cart__submit-button, .wc-block-components-checkout-place-order-button) {
+		@include button-quiet;
+	}
+
+	a {
+		color: inherit;
+	}
+
+	.wc-block-components-title,
+	.wc-block-components-checkout-step__title,
+	.wc-block-cart__totals-title {
+		font-size: 1.15rem;
+		font-weight: 500;
+		letter-spacing: -0.02em;
+		text-transform: none;
+	}
+
+	.wc-block-cart__totals-title {
+		padding: 0 0 12px;
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+
+	// Lines between things, instead of heavy boxes.
+	.wc-block-components-totals-wrapper,
+	.wc-block-components-panel {
+		border-color: $line;
+	}
+
+	.wc-block-components-totals-footer-item {
+		font-size: 1.25rem;
+		font-weight: 500;
+		letter-spacing: -0.02em;
+	}
+
+	.wc-block-components-sidebar {
+		color: $ink;
+	}
+
+	// Product names and thumbnails.
+	.wc-block-components-product-name {
+		font-weight: 500;
+		text-decoration: none;
+
+		&:hover {
+			text-decoration: underline;
+			text-underline-offset: 3px;
+		}
+	}
+
+	.wc-block-cart-item__image img,
+	.wc-block-components-order-summary-item__image img {
+		border-radius: 2px;
+		background: $white;
+	}
+
+	.wc-block-components-product-metadata,
+	.wc-block-components-product-metadata__description {
+		color: $muted;
+		font-size: 12px;
+	}
+
+	.wc-block-components-product-price,
+	.wc-block-formatted-money-amount {
+		font-weight: 500;
+	}
+
+	// Quantity stepper.
+	.wc-block-components-quantity-selector {
+		border: 1px solid $field-border;
+		border-radius: 2px;
+		background: $white;
+
+		&::after {
+			display: none;
+		}
+
+		input.wc-block-components-quantity-selector__input {
+			font-family: inherit;
+			font-size: 13px;
+		}
+	}
+
+	.wc-block-cart-item__remove-link {
+		color: $muted;
+		font-size: 12px;
+
+		&:hover {
+			color: $accent;
+		}
+	}
+
+	// Shipping and payment choices.
+	.wc-block-components-radio-control__option,
+	.wc-block-components-radio-control-accordion-option {
+		border: 1px solid $line;
+		border-radius: 2px;
+		background: $white;
+		box-shadow: none;
+	}
+
+	.wc-block-components-radio-control__option-checked,
+	.wc-block-components-radio-control-accordion-option--checked-option-highlighted {
+		border-color: $ink;
+		box-shadow: none;
+	}
+
+	.wc-block-components-radio-control-accordion-content {
+		padding-top: 0;
+		color: $muted;
+	}
+
+	.wc-block-components-radio-control__input:checked {
+		border-color: $ink;
+
+		&::before {
+			background: $ink;
+		}
+	}
+
+	.wc-block-components-checkbox__input[type='checkbox']:checked {
+		border-color: $ink;
+		background: $ink;
+	}
+
+	.wc-block-components-checkbox__mark {
+		fill: $white;
+	}
+
+	// One thin ink line around the chosen shipping or payment option.
+	.wc-block-components-radio-control__option:has(input:checked),
+	.wc-block-components-radio-control-accordion-option:has(> .wc-block-components-radio-control__option input:checked) {
+		border-color: $ink;
+		outline: 0;
+		box-shadow: none;
+	}
+
+	.wc-block-components-notice-banner {
+		border-radius: 3px;
+		font-size: 13px;
+	}
+
+	.wc-block-checkout__terms {
+		color: $muted;
+		font-size: 12px;
+	}
+
+	.wc-block-components-checkout-return-to-cart-button {
+		color: $muted;
+		font-size: 12px;
+	}
+}
+
+// Fields on the checkout (block inputs and the state dropdown).
+.wp-block-woocommerce-checkout {
+	.wc-block-components-text-input input,
+	.wc-block-components-textarea,
+	.wc-blocks-components-select .wc-blocks-components-select__select,
+	.wc-block-components-address-form input,
+	.wc-block-components-combobox .components-form-token-field__input-container {
+		border: 1px solid $field-border;
+		border-radius: 2px;
+		background: $white;
+		color: $ink;
+		font-family: inherit;
+		font-size: 14px;
+
+		&:focus,
+		&:focus-within {
+			border-color: $ink;
+			box-shadow: 0 0 0 1px $ink;
+		}
+	}
+
+	.wc-block-components-text-input label,
+	.wc-blocks-components-select__label {
+		color: $muted;
+	}
+}
+
+// Cart table headings and rows.
+.wp-block-woocommerce-cart {
+	table.wc-block-cart-items {
+		th {
+			padding-bottom: 10px;
+			border-bottom: 1px solid $ink;
+			color: $ink;
+			font-size: 11px;
+			font-weight: 600;
+			letter-spacing: 0.1em;
+			text-transform: uppercase;
+		}
+
+		td {
+			border-top: 1px solid $line;
+		}
+	}
+}
+
+// ---------- My account (classic forms) ----------
+.woocommerce-account,
+.woocommerce-checkout,
+.woocommerce-cart {
+	.woocommerce {
+		font-size: 14px;
+	}
+
+	form .form-row {
+		margin: 0 0 16px;
+		padding: 0;
+
+		label {
+			display: block;
+			margin-bottom: 6px;
+			color: $muted;
+			font-size: 12px;
+		}
+
+		.required {
+			color: $accent;
+			text-decoration: none;
+		}
+	}
+
+	form .input-text,
+	form select,
+	form textarea {
+		width: 100%;
+		padding: 13px 14px;
+		border: 1px solid $field-border;
+		border-radius: 2px;
+		background: $white;
+		color: $ink;
+		font: inherit;
+		font-size: 14px;
+
+		&:focus-visible {
+			outline: 2px solid $ink;
+			outline-offset: 1px;
+		}
+	}
+
+	// The show-password eye WooCommerce adds next to password fields.
+	.password-input {
+		position: relative;
+		display: block;
+
+		input {
+			padding-right: 44px;
+		}
+
+		.show-password-input {
+			position: absolute;
+			top: 50%;
+			right: 12px;
+			width: 20px;
+			height: 20px;
+			padding: 0;
+			border: 0;
+			background: none;
+			opacity: 0.5;
+			transform: translateY(-50%);
+			cursor: pointer;
+
+			&::after {
+				content: '';
+				display: block;
+				width: 100%;
+				height: 100%;
+				background: $ink;
+				-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center / contain no-repeat;
+				mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center / contain no-repeat;
+			}
+		}
+	}
+
+	button.button,
+	a.button,
+	.woocommerce-Button,
+	input.button {
+		@include button-quiet;
+	}
+
+	// The one main action in each form is coral.
+	button.woocommerce-form-login__submit,
+	button.woocommerce-form-register__submit,
+	.woocommerce-address-fields button.button,
+	.woocommerce-EditAccountForm button.button,
+	.woocommerce-ResetPassword button.button,
+	.woocommerce-form-coupon button.button {
+		@include button-primary;
+	}
+
+	.woocommerce-form-login__rememberme {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		margin: 0 16px 0 0;
+		font-size: 13px;
+	}
+
+	.lost_password {
+		margin-top: 16px;
+		font-size: 13px;
+
+		a {
+			text-decoration: underline;
+			text-underline-offset: 3px;
+		}
+	}
+}
+
+.woocommerce-account {
+	.woocommerce h2 {
+		margin-bottom: 18px;
+		font-size: 1.5rem;
+		@include display;
+	}
+
+	// Login and register side by side.
+	.u-columns {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: clamp(24px, 4vw, 72px);
+
+		@include down($bp-md) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.u-column1,
+		.u-column2 {
+			float: none;
+			width: auto;
+			padding: clamp(20px, 2.4vw, 36px);
+			border: 1px solid $line;
+			background: $white;
+		}
+	}
+
+	// Login without a register column: keep the form a readable width.
+	.woocommerce > form.woocommerce-form-login {
+		max-width: 460px;
+	}
+
+	form.login,
+	form.register,
+	form.lost_reset_password {
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	// Logged in: menu on the left, content on the right.
+	&.logged-in .woocommerce {
+		display: grid;
+		grid-template-columns: 220px minmax(0, 1fr);
+		gap: clamp(24px, 4vw, 72px);
+		align-items: start;
+
+		@include down($bp-md) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	.woocommerce-notices-wrapper {
+		grid-column: 1 / -1;
+	}
+
+	.woocommerce-MyAccount-navigation {
+		ul {
+			border-top: 1px solid $line;
+		}
+
+		li {
+			border-bottom: 1px solid $line;
+		}
+
+		a {
+			display: block;
+			padding: 12px 0;
+			font-size: 13px;
+			text-decoration: none;
+		}
+
+		.is-active a {
+			font-weight: 600;
+			color: $accent;
+		}
+
+		a:hover {
+			color: $accent;
+		}
+	}
+
+	.woocommerce-MyAccount-content {
+		min-width: 0;
+		float: none;
+		width: auto;
+
+		p {
+			margin-bottom: 1em;
+		}
+
+		a:not(.button) {
+			text-decoration: underline;
+			text-underline-offset: 3px;
+		}
+	}
+
+	table.shop_table,
+	.woocommerce-orders-table {
+		width: 100%;
+		border: 0;
+		border-collapse: collapse;
+
+		th {
+			padding: 0 0 10px;
+			border-bottom: 1px solid $ink;
+			font-size: 11px;
+			font-weight: 600;
+			letter-spacing: 0.1em;
+			text-align: left;
+			text-transform: uppercase;
+		}
+
+		td {
+			padding: 14px 10px 14px 0;
+			border: 0;
+			border-bottom: 1px solid $line;
+		}
+	}
+
+	.woocommerce-Addresses {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 24px;
+
+		@include down($bp-md) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.u-column1,
+		.u-column2 {
+			float: none;
+			width: auto;
+		}
+
+		address {
+			font-style: normal;
+			line-height: 1.6;
+		}
+	}
+}
+
+// Buttons inside store notices stay small, next to the message.
+body .woocommerce-message a.button,
+body .woocommerce-info a.button,
+body .woocommerce-error a.button {
+	min-height: 0;
+	padding: 7px 14px;
+	border: 0;
+	background: $ink;
+	color: $white;
+	font-size: 11px;
+
+	&:hover {
+		background: $accent;
+	}
+}

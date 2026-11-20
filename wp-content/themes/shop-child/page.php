@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 ?>
 
-<div class="page">
+<div class="plain-page">
 	<?php
 	while ( have_posts() ) :
 		the_post();

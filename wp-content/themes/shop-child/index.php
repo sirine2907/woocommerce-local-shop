@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 ?>
 
-<div class="page">
+<div class="plain-page">
 	<h1 class="page__title">
 		<?php echo is_search() ? esc_html__( 'Search results', 'shop-child' ) : esc_html( get_the_archive_title() ? get_the_archive_title() : get_bloginfo( 'name' ) ); ?>
 	</h1>

@@ -291,6 +291,29 @@ if ( ! $menu ) {
 }
 
 // Working name for the big wordmark, change it in Settings > General.
+// One delivery zone for all of Tunisia with a flat rate. Per-governorate rates come later in shop-extras.
+$has_zone = false;
+foreach ( WC_Shipping_Zones::get_zones() as $existing_zone ) {
+	if ( 'Tunisia' === $existing_zone['zone_name'] ) {
+		$has_zone = true;
+	}
+}
+if ( ! $has_zone ) {
+	$zone = new WC_Shipping_Zone();
+	$zone->set_zone_name( 'Tunisia' );
+	$zone->add_location( 'TN', 'country' );
+	$zone->save();
+	$instance_id = $zone->add_shipping_method( 'flat_rate' );
+	update_option(
+		'woocommerce_flat_rate_' . $instance_id . '_settings',
+		array(
+			'title'      => 'Delivery',
+			'tax_status' => 'none',
+			'cost'       => '7',
+		)
+	);
+}
+
 // WooCommerce 9+ ships with "coming soon" mode on, which hides the whole shop from visitors.
 update_option( 'woocommerce_coming_soon', 'no' );
 update_option( 'woocommerce_store_pages_only', 'no' );
