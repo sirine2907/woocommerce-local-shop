@@ -1,0 +1,173 @@
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Shop Extras 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shop-extras\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n % 100 >= 3 && n % 100 <= 10 ? 3 : n % 100 >= 11 ? 4 : 5);\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-20T15:58:06+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: shop-extras\n"
+
+#. Plugin Name of the plugin
+#: shop-extras.php
+msgid "Shop Extras"
+msgstr ""
+
+#. Description of the plugin
+#: shop-extras.php
+msgid "Extra product fields, Tunisian governorates, default delivery zones and the WooCommerce + Polylang glue."
+msgstr ""
+
+#. Author of the plugin
+#: shop-extras.php
+msgid "Sirine Ayadi"
+msgstr ""
+
+#: includes/delivery-zones.php:97
+#: includes/multilingual.php:124
+msgid "Delivery"
+msgstr "التوصيل"
+
+#: includes/delivery-zones.php:107
+#: includes/multilingual.php:127
+msgid "Free delivery"
+msgstr "توصيل مجاني"
+
+#: includes/governorates.php:23
+msgid "Tunis"
+msgstr "تونس"
+
+#: includes/governorates.php:24
+msgid "Ariana"
+msgstr "أريانة"
+
+#: includes/governorates.php:25
+msgid "Ben Arous"
+msgstr "بن عروس"
+
+#: includes/governorates.php:26
+msgid "La Manouba"
+msgstr "منوبة"
+
+#: includes/governorates.php:27
+msgid "Nabeul"
+msgstr "نابل"
+
+#: includes/governorates.php:28
+msgid "Zaghouan"
+msgstr "زغوان"
+
+#: includes/governorates.php:29
+msgid "Bizerte"
+msgstr "بنزرت"
+
+#: includes/governorates.php:30
+msgid "Béja"
+msgstr "باجة"
+
+#: includes/governorates.php:31
+msgid "Jendouba"
+msgstr "جندوبة"
+
+#: includes/governorates.php:32
+msgid "Le Kef"
+msgstr "الكاف"
+
+#: includes/governorates.php:33
+msgid "Siliana"
+msgstr "سليانة"
+
+#: includes/governorates.php:34
+msgid "Kairouan"
+msgstr "القيروان"
+
+#: includes/governorates.php:35
+msgid "Kasserine"
+msgstr "القصرين"
+
+#: includes/governorates.php:36
+msgid "Sidi Bouzid"
+msgstr "سيدي بوزيد"
+
+#: includes/governorates.php:37
+msgid "Sousse"
+msgstr "سوسة"
+
+#: includes/governorates.php:38
+msgid "Monastir"
+msgstr "المنستير"
+
+#: includes/governorates.php:39
+msgid "Mahdia"
+msgstr "المهدية"
+
+#: includes/governorates.php:40
+msgid "Sfax"
+msgstr "صفاقس"
+
+#: includes/governorates.php:41
+msgid "Gafsa"
+msgstr "قفصة"
+
+#: includes/governorates.php:42
+msgid "Tozeur"
+msgstr "توزر"
+
+#: includes/governorates.php:43
+msgid "Kébili"
+msgstr "قبلي"
+
+#: includes/governorates.php:44
+msgid "Gabès"
+msgstr "قابس"
+
+#: includes/governorates.php:45
+msgid "Médenine"
+msgstr "مدنين"
+
+#: includes/governorates.php:46
+msgid "Tataouine"
+msgstr "تطاوين"
+
+#: includes/governorates.php:70
+msgid "Governorate"
+msgstr "الولاية"
+
+#: includes/multilingual.php:106
+msgid "Cash on delivery"
+msgstr "الدفع عند الاستلام"
+
+#: includes/multilingual.php:107
+msgid "Pay in cash when your order arrives."
+msgstr "ادفع نقدًا عند استلام طلبك."
+
+#: includes/multilingual.php:108
+msgid "Pay with cash upon delivery."
+msgstr "الدفع نقدًا عند التسليم."
+
+#: includes/product-fields.php:19
+msgid "Benefits"
+msgstr "الفوائد"
+
+#: includes/product-fields.php:20
+msgid "How to use"
+msgstr "طريقة الاستعمال"
+
+#: includes/product-fields.php:21
+msgid "Key ingredients"
+msgstr "المكوّنات الأساسية"
+
+#: includes/product-fields.php:36
+msgid "Card colour"
+msgstr "لون البطاقة"
+
+#: includes/product-fields.php:39
+msgid "Background colour behind the product picture on cards and on the home page."
+msgstr "لون الخلفية خلف صورة المنتج في البطاقات وفي الصفحة الرئيسية."

@@ -145,13 +145,81 @@ function shop_child_wordmark() {
 }
 
 /**
+ * Home page link in the current language (Polylang adds /ar/ for Arabic).
+ *
+ * @return string
+ */
+function shop_child_home_url() {
+	return function_exists( 'pll_home_url' ) ? pll_home_url() : home_url( '/' );
+}
+
+/**
+ * A page by its slug, in the current language when Polylang has a translation.
+ *
+ * @param string $slug Slug of the page in the default language (a-propos, contact).
+ * @return WP_Post|null
+ */
+function shop_child_page( $slug ) {
+	$page = get_page_by_path( $slug );
+	if ( $page && function_exists( 'pll_get_post' ) ) {
+		$translated = pll_get_post( $page->ID );
+		if ( $translated ) {
+			$page = get_post( $translated );
+		}
+	}
+	return $page instanceof WP_Post ? $page : null;
+}
+
+/**
+ * Language links (FR / عربي) for the header. Prints nothing without Polylang.
+ *
+ * @param string $extra_class Extra CSS class on the list.
+ * @return void
+ */
+function shop_child_language_switcher( $extra_class = '' ) {
+	if ( ! function_exists( 'pll_the_languages' ) ) {
+		return;
+	}
+
+	$languages = pll_the_languages(
+		array(
+			'raw'           => 1,
+			'hide_if_empty' => 0,
+		)
+	);
+	if ( empty( $languages ) || count( $languages ) < 2 ) {
+		return;
+	}
+
+	// Short labels, each written in its own language.
+	$labels = array(
+		'fr' => 'FR',
+		'ar' => 'عربي',
+	);
+
+	printf( '<ul class="%s">', esc_attr( trim( 'lang-switch ' . $extra_class ) ) );
+	foreach ( $languages as $language ) {
+		$label = isset( $labels[ $language['slug'] ] ) ? $labels[ $language['slug'] ] : strtoupper( $language['slug'] );
+		printf(
+			'<li><a href="%1$s" hreflang="%2$s" lang="%2$s"%3$s><span class="screen-reader-text">%4$s</span><span aria-hidden="true">%5$s</span></a></li>',
+			esc_url( $language['url'] ),
+			esc_attr( $language['slug'] ),
+			$language['current_lang'] ? ' aria-current="true"' : '',
+			esc_html( $language['name'] ),
+			esc_html( $label )
+		);
+	}
+	echo '</ul>';
+}
+
+/**
  * Menu shown when no menu is assigned to the primary location.
  *
  * @return void
  */
 function shop_child_fallback_menu() {
 	echo '<ul class="site-nav__list">';
-	printf( '<li><a href="%s">%s</a></li>', esc_url( home_url( '/' ) ), esc_html__( 'Home', 'shop-child' ) );
+	printf( '<li><a href="%s">%s</a></li>', esc_url( shop_child_home_url() ), esc_html__( 'Home', 'shop-child' ) );
 	if ( function_exists( 'wc_get_page_permalink' ) ) {
 		printf( '<li><a href="%s">%s</a></li>', esc_url( wc_get_page_permalink( 'shop' ) ), esc_html__( 'Shop', 'shop-child' ) );
 	}

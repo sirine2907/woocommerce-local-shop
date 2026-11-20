@@ -4,6 +4,7 @@
  *
  * WooCommerce has no states for Tunisia, so the 24 governorates are added here.
  * The keys follow ISO 3166-2:TN (TN-11 is Tunis), written without the dash.
+ * The names go through __() so the Arabic site shows them in Arabic.
  *
  * @package Shop_Extras
  */
@@ -19,30 +20,30 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function shop_extras_governorates() {
 	return array(
-		'TN11' => 'Tunis',
-		'TN12' => 'Ariana',
-		'TN13' => 'Ben Arous',
-		'TN14' => 'La Manouba',
-		'TN21' => 'Nabeul',
-		'TN22' => 'Zaghouan',
-		'TN23' => 'Bizerte',
-		'TN31' => 'Béja',
-		'TN32' => 'Jendouba',
-		'TN33' => 'Le Kef',
-		'TN34' => 'Siliana',
-		'TN41' => 'Kairouan',
-		'TN42' => 'Kasserine',
-		'TN43' => 'Sidi Bouzid',
-		'TN51' => 'Sousse',
-		'TN52' => 'Monastir',
-		'TN53' => 'Mahdia',
-		'TN61' => 'Sfax',
-		'TN71' => 'Gafsa',
-		'TN72' => 'Tozeur',
-		'TN73' => 'Kébili',
-		'TN81' => 'Gabès',
-		'TN82' => 'Médenine',
-		'TN83' => 'Tataouine',
+		'TN11' => __( 'Tunis', 'shop-extras' ),
+		'TN12' => __( 'Ariana', 'shop-extras' ),
+		'TN13' => __( 'Ben Arous', 'shop-extras' ),
+		'TN14' => __( 'La Manouba', 'shop-extras' ),
+		'TN21' => __( 'Nabeul', 'shop-extras' ),
+		'TN22' => __( 'Zaghouan', 'shop-extras' ),
+		'TN23' => __( 'Bizerte', 'shop-extras' ),
+		'TN31' => __( 'Béja', 'shop-extras' ),
+		'TN32' => __( 'Jendouba', 'shop-extras' ),
+		'TN33' => __( 'Le Kef', 'shop-extras' ),
+		'TN34' => __( 'Siliana', 'shop-extras' ),
+		'TN41' => __( 'Kairouan', 'shop-extras' ),
+		'TN42' => __( 'Kasserine', 'shop-extras' ),
+		'TN43' => __( 'Sidi Bouzid', 'shop-extras' ),
+		'TN51' => __( 'Sousse', 'shop-extras' ),
+		'TN52' => __( 'Monastir', 'shop-extras' ),
+		'TN53' => __( 'Mahdia', 'shop-extras' ),
+		'TN61' => __( 'Sfax', 'shop-extras' ),
+		'TN71' => __( 'Gafsa', 'shop-extras' ),
+		'TN72' => __( 'Tozeur', 'shop-extras' ),
+		'TN73' => __( 'Kébili', 'shop-extras' ),
+		'TN81' => __( 'Gabès', 'shop-extras' ),
+		'TN82' => __( 'Médenine', 'shop-extras' ),
+		'TN83' => __( 'Tataouine', 'shop-extras' ),
 	);
 }
 

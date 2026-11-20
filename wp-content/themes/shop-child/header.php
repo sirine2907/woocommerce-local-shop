@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $is_home  = is_front_page();
 $cart_url = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : '';
-$shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/' );
+$shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : shop_child_home_url();
 ?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
@@ -46,6 +46,8 @@ $shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 
 			?>
 		</nav>
 
+		<?php shop_child_language_switcher(); ?>
+
 		<?php if ( $cart_url ) : ?>
 			<a class="site-header__cart" href="<?php echo esc_url( $cart_url ); ?>">
 				<?php esc_html_e( 'Bag', 'shop-child' ); ?>
@@ -55,14 +57,14 @@ $shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 
 	</div>
 
 	<?php if ( $is_home ) : ?>
-		<h1 class="site-wordmark"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo esc_html( shop_child_wordmark() ); ?></a></h1>
+		<h1 class="site-wordmark"><a href="<?php echo esc_url( shop_child_home_url() ); ?>"><?php echo esc_html( shop_child_wordmark() ); ?></a></h1>
 
 		<div class="site-header__captions">
 			<p><?php esc_html_e( 'Simple, honest skincare for every skin type', 'shop-child' ); ?></p>
 			<p><?php esc_html_e( 'Delivered across Tunisia, pay when it arrives', 'shop-child' ); ?></p>
 		</div>
 	<?php else : ?>
-		<p class="site-wordmark"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo esc_html( shop_child_wordmark() ); ?></a></p>
+		<p class="site-wordmark"><a href="<?php echo esc_url( shop_child_home_url() ); ?>"><?php echo esc_html( shop_child_wordmark() ); ?></a></p>
 	<?php endif; ?>
 </header>
 
@@ -73,7 +75,7 @@ $shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 
 	</button>
 	<nav class="menu-overlay__nav" aria-label="<?php esc_attr_e( 'Menu', 'shop-child' ); ?>">
 		<ul>
-			<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'shop-child' ); ?></a></li>
+			<li><a href="<?php echo esc_url( shop_child_home_url() ); ?>"><?php esc_html_e( 'Home', 'shop-child' ); ?></a></li>
 			<li><a href="<?php echo esc_url( $shop_url ); ?>"><?php esc_html_e( 'Shop', 'shop-child' ); ?></a></li>
 			<?php
 			$shop_cats = get_terms(
@@ -90,8 +92,8 @@ $shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 
 					<?php
 				endforeach;
 			endif;
-			foreach ( array( 'about', 'contact' ) as $shop_slug ) :
-				$shop_page = get_page_by_path( $shop_slug );
+			foreach ( array( 'a-propos', 'contact' ) as $shop_slug ) :
+				$shop_page = shop_child_page( $shop_slug );
 				if ( $shop_page ) :
 					?>
 					<li><a href="<?php echo esc_url( get_permalink( $shop_page ) ); ?>"><?php echo esc_html( get_the_title( $shop_page ) ); ?></a></li>
@@ -105,6 +107,7 @@ $shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 
 			<?php endif; ?>
 		</ul>
 	</nav>
+	<?php shop_child_language_switcher( 'lang-switch--overlay' ); ?>
 </div>
 
 <main id="main" class="site-main">

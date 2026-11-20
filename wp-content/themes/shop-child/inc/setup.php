@@ -62,6 +62,9 @@ function shop_child_enqueue_assets() {
 			array(),
 			(string) filemtime( $css )
 		);
+
+		// Arabic pages get main-rtl.css instead (built from main.css by rtlcss, left and right swapped).
+		wp_style_add_data( 'shop-child', 'rtl', 'replace' );
 	}
 
 	$js = get_theme_file_path( 'assets/js/main.js' );

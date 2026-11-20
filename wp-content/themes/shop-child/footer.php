@@ -54,8 +54,8 @@ $cart_url = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : '';
 						<li><a href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>"><?php esc_html_e( 'My account', 'shop-child' ); ?></a></li>
 					<?php endif; ?>
 					<?php
-					foreach ( array( 'about', 'contact' ) as $shop_slug ) :
-						$shop_page = get_page_by_path( $shop_slug );
+					foreach ( array( 'a-propos', 'contact' ) as $shop_slug ) :
+						$shop_page = shop_child_page( $shop_slug );
 						if ( $shop_page ) :
 							?>
 							<li><a href="<?php echo esc_url( get_permalink( $shop_page ) ); ?>"><?php echo esc_html( get_the_title( $shop_page ) ); ?></a></li>
@@ -70,7 +70,7 @@ $cart_url = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : '';
 				<h2><?php esc_html_e( 'Visit us', 'shop-child' ); ?></h2>
 				<ul>
 					<li><?php esc_html_e( 'Sousse, Tunisia', 'shop-child' ); ?></li>
-					<li><a href="tel:+21600000000">+216 00 000 000</a></li>
+					<li><a href="tel:+21600000000" dir="ltr">+216 00 000 000</a></li>
 					<li><a href="mailto:hello@example.test">hello@example.test</a></li>
 					<li><?php esc_html_e( 'Cash on delivery, all of Tunisia', 'shop-child' ); ?></li>
 				</ul>

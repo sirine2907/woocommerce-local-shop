@@ -10,7 +10,7 @@ $line: rgba(14, 14, 14, 0.14);
 $accent: #e8421e;
 $accent-dark: #c93414;
 
-$font: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+$font: 'Inter Tight', 'IBM Plex Sans Arabic', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 
 // Set in :root so it can also be used inside calc().
 $gutter: var(--gutter);
@@ -24,6 +24,12 @@ $bp-lg: 1100px;
 	font-weight: 500;
 	letter-spacing: -0.045em;
 	line-height: 0.98;
+
+	// Arabic letters are taller and must not be squeezed together.
+	:lang(ar) & {
+		letter-spacing: 0;
+		line-height: 1.3;
+	}
 }
 
 @mixin small {

@@ -8,6 +8,8 @@
 	<exclude-pattern>*/node_modules/*</exclude-pattern>
 	<exclude-pattern>*/vendor/*</exclude-pattern>
 	<exclude-pattern>*/assets/css/*</exclude-pattern>
+	<!-- Generated translation files (wp i18n make-php). -->
+	<exclude-pattern>*/languages/*</exclude-pattern>
 
 	<arg name="extensions" value="php"/>
 	<arg name="colors"/>

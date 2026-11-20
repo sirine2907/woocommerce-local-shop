@@ -4,10 +4,12 @@
   "private": true,
   "description": "SCSS build for the Shop Child theme",
   "scripts": {
-    "build": "sass assets/scss/main.scss assets/css/main.css --style=compressed --no-source-map",
+    "build": "sass assets/scss/main.scss assets/css/main.css --style=compressed --no-source-map && rtlcss assets/css/main.css assets/css/main-rtl.css",
     "watch": "sass assets/scss/main.scss assets/css/main.css --watch"
   },
   "devDependencies": {
+    "rtlcss": "^4.3.0",
     "sass": "^1.83.0"
-  }
+  },
+  "rtlcssConfig": {}
 }

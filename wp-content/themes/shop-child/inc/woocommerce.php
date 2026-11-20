@@ -60,13 +60,36 @@ function shop_child_add_button( $product ) {
 }
 
 /**
- * Show the Tunisian dinar as "TND" instead of the Arabic symbol, it reads better in French and English.
+ * Show the Tunisian dinar as "TND" on the French site and as "د.ت" on the Arabic one.
  *
  * @param string $symbol   Currency symbol.
  * @param string $currency Currency code.
  * @return string
  */
 function shop_child_currency_symbol( $symbol, $currency ) {
-	return 'TND' === $currency ? 'TND' : $symbol;
+	if ( 'TND' !== $currency ) {
+		return $symbol;
+	}
+	return is_rtl() ? 'د.ت' : 'TND';
 }
 add_filter( 'woocommerce_currency_symbol', 'shop_child_currency_symbol', 10, 2 );
+
+/**
+ * Shop title in the visitor's language.
+ *
+ * The shop page exists only in French (see shop-extras/includes/multilingual.php),
+ * so on the Arabic site its title comes from the theme translations instead.
+ *
+ * @param string $title Page title.
+ * @return string
+ */
+function shop_child_shop_title( $title ) {
+	if ( ! is_shop() || ! function_exists( 'pll_get_post_language' ) ) {
+		return $title;
+	}
+	if ( pll_get_post_language( wc_get_page_id( 'shop' ) ) !== pll_current_language() ) {
+		return __( 'Shop', 'shop-child' );
+	}
+	return $title;
+}
+add_filter( 'woocommerce_page_title', 'shop_child_shop_title' );

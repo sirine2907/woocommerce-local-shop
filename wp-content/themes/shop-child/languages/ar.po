@@ -1,0 +1,361 @@
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Shop Child 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/shop-child\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n % 100 >= 3 && n % 100 <= 10 ? 3 : n % 100 >= 11 ? 4 : 5);\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-20T15:58:05+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: shop-child\n"
+
+#. Theme Name of the theme
+#: style.css
+msgid "Shop Child"
+msgstr ""
+
+#. Theme URI of the theme
+#: style.css
+msgid "https://github.com/sirine2907/woocommerce-local-shop"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "Child theme of Astra for a local shop in Sousse. The real styles are compiled from assets/scss into assets/css/main.css."
+msgstr ""
+
+#. Author of the theme
+#: style.css
+msgid "Sirine Ayadi"
+msgstr ""
+
+#: 404.php:16
+msgid "Page not found"
+msgstr "الصفحة غير موجودة"
+
+#: 404.php:17
+msgid "That page does not exist any more. Try the shop instead."
+msgstr "هذه الصفحة لم تعد موجودة. يمكنك زيارة المتجر بدلًا من ذلك."
+
+#: 404.php:19
+msgid "Go to the shop"
+msgstr "اذهب إلى المتجر"
+
+#: footer.php:19
+msgid "Don't let misinformation steer you wrong. We separate fact from fiction to help you understand what really works for your skin."
+msgstr "لا تدع المعلومات الخاطئة تضلّلك. نفصل بين الحقيقة والخرافة لنساعدك على فهم ما يناسب بشرتك فعلًا."
+
+#: footer.php:24
+#: header.php:79
+#: inc/template-functions.php:224
+msgid "Shop"
+msgstr "المتجر"
+
+#: footer.php:27
+msgid "All products"
+msgstr "كل المنتجات"
+
+#: footer.php:49
+msgid "Help"
+msgstr "مساعدة"
+
+#: footer.php:52
+msgid "Your bag"
+msgstr "سلّتك"
+
+#: footer.php:53
+msgid "Checkout"
+msgstr "إتمام الطلب"
+
+#: footer.php:54
+msgid "My account"
+msgstr "حسابي"
+
+#: footer.php:70
+msgid "Visit us"
+msgstr "زورونا"
+
+#: footer.php:72
+msgid "Sousse, Tunisia"
+msgstr "سوسة، تونس"
+
+#: footer.php:75
+msgid "Cash on delivery, all of Tunisia"
+msgstr "الدفع عند الاستلام في كامل تونس"
+
+#: footer.php:82
+msgid "Tips for eco-friendly skincare"
+msgstr "نصائح لعناية صديقة للبيئة"
+
+#: header.php:26
+msgid "Skip to content"
+msgstr "انتقل إلى المحتوى"
+
+#: header.php:32
+msgid "Open menu"
+msgstr "افتح القائمة"
+
+#: header.php:35
+msgid "Primary"
+msgstr "القائمة الرئيسية"
+
+#: header.php:53
+#: header.php:105
+msgid "Bag"
+msgstr "السلة"
+
+#: header.php:63
+msgid "Simple, honest skincare for every skin type"
+msgstr "عناية بسيطة وصادقة لكل أنواع البشرة"
+
+#: header.php:64
+msgid "Delivered across Tunisia, pay when it arrives"
+msgstr "توصيل إلى كامل تونس والدفع عند الاستلام"
+
+#: header.php:74
+msgid "Close menu"
+msgstr "أغلق القائمة"
+
+#: header.php:76
+msgid "Menu"
+msgstr "القائمة"
+
+#: header.php:78
+#: inc/template-functions.php:222
+msgid "Home"
+msgstr "الرئيسية"
+
+#: header.php:106
+msgid "Account"
+msgstr "الحساب"
+
+#: inc/setup.php:31
+msgid "Primary menu"
+msgstr "القائمة الرئيسية"
+
+#. translators: %s: product name.
+#: inc/woocommerce.php:56
+#, php-format
+msgid "Add %s to your bag"
+msgstr "أضف %s إلى السلة"
+
+#: index.php:17
+msgid "Search results"
+msgstr "نتائج البحث"
+
+#: index.php:32
+msgid "Nothing found here."
+msgstr "لا يوجد شيء هنا."
+
+#: template-parts/home/best-sellers.php:27
+msgid "Shop Our"
+msgstr "تسوّق"
+
+#: template-parts/home/best-sellers.php:28
+msgid "Best-Sellers"
+msgstr "الأكثر مبيعًا"
+
+#: template-parts/home/closing.php:12
+msgid "Our promise"
+msgstr "وعدنا"
+
+#: template-parts/home/closing.php:13
+msgid "A woman holding a skincare jar to her chin"
+msgstr "امرأة تحمل علبة كريم قرب ذقنها"
+
+#: template-parts/home/hero.php:20
+msgid "Highlights"
+msgstr "مختارات"
+
+#: template-parts/home/hero.php:22
+msgid "Woman smiling and holding a jar of face cream"
+msgstr "امرأة مبتسمة تحمل علبة كريم للوجه"
+
+#: template-parts/home/hero.php:24
+msgid "Daily<br>Skincare"
+msgstr "عناية<br>يومية"
+
+#: template-parts/home/hero.php:27
+#: template-parts/home/hero.php:52
+msgid "Type"
+msgstr "النوع"
+
+#: template-parts/home/hero.php:28
+msgid "Cleansers"
+msgstr "منظّفات"
+
+#: template-parts/home/hero.php:31
+#: template-parts/home/hero.php:56
+msgid "Used for"
+msgstr "مناسب لـ"
+
+#: template-parts/home/hero.php:32
+msgid "All skin types"
+msgstr "كل أنواع البشرة"
+
+#: template-parts/home/hero.php:39
+msgid "A hand holding a skincare bottle"
+msgstr "يد تحمل قارورة عناية"
+
+#: template-parts/home/hero.php:48
+msgid "New<br>arrivals"
+msgstr "وصل<br>حديثًا"
+
+#: template-parts/home/hero.php:53
+msgid "Serum"
+msgstr "سيروم"
+
+#: template-parts/home/hero.php:57
+msgid "Morning and night"
+msgstr "صباحًا ومساءً"
+
+#: template-parts/home/inspired.php:14
+msgid "Inspired by"
+msgstr "مستوحاة من"
+
+#: template-parts/home/inspired.php:15
+msgid "Nature Driven by Results"
+msgstr "الطبيعة، بنتائج ملموسة"
+
+#: template-parts/home/inspired.php:19
+msgid "A serum dropper over glowing skin"
+msgstr "قطّارة سيروم فوق بشرة مشرقة"
+
+#: template-parts/home/inspired.php:22
+msgid "Woman cleansing her face with cotton pads"
+msgstr "امرأة تنظّف وجهها بالقطن"
+
+#: template-parts/home/inspired.php:25
+#: template-parts/home/skincare-year.php:21
+msgid "We believe that glowing skin is more than just a beauty standard. It is a reflection of self-care, confidence and well-being. Our mission is to offer skincare that nourishes your skin with the purest ingredients."
+msgstr "نؤمن بأن البشرة المشرقة أكثر من مجرد معيار للجمال، فهي انعكاس للعناية بالنفس والثقة والراحة. مهمتنا أن نقدّم لك منتجات تغذّي بشرتك بأنقى المكوّنات."
+
+#: template-parts/home/product-strip.php:24
+msgid "Some of our products"
+msgstr "بعض منتجاتنا"
+
+#. translators: %s: current year.
+#: template-parts/home/skincare-year.php:17
+#, php-format
+msgid "Skin Care %s"
+msgstr "العناية بالبشرة %s"
+
+#: template-parts/home/skincare-year.php:20
+msgid "Guides for different skin types (oily, dry, combination) and routines for morning and night."
+msgstr "أدلة لكل نوع بشرة (دهنية، جافة، مختلطة) وروتين للصباح والمساء."
+
+#: template-parts/home/skincare-year.php:25
+msgid "Close-up of cream on a cheek"
+msgstr "كريم على الخد عن قرب"
+
+#: template-parts/home/skincare-year.php:27
+msgid "A hand holding a bottle"
+msgstr "يد تحمل قارورة"
+
+#: template-parts/home/skincare-year.php:28
+msgid "In-depth reviews of popular products, including pros, cons and personal experiences."
+msgstr "مراجعات مفصّلة لأشهر المنتجات: المزايا والعيوب والتجارب الشخصية."
+
+#: template-parts/home/skincare-year.php:30
+msgid "A jar held in a hand"
+msgstr "علبة في اليد"
+
+#: template-parts/home/skincare-year.php:31
+msgid "Serum being dropped onto skin"
+msgstr "قطرة سيروم على البشرة"
+
+#: template-parts/home/tips.php:25
+msgid "Woman smiling and touching her face"
+msgstr "امرأة مبتسمة تلمس وجهها"
+
+#: template-parts/home/tips.php:30
+msgid "Seasonal"
+msgstr "نصائح"
+
+#: template-parts/home/tips.php:31
+msgid "Skincare Tips"
+msgstr "العناية الموسمية"
+
+#: template-parts/home/tips.php:33
+msgid "Follow us on Instagram"
+msgstr "تابعونا على إنستغرام"
+
+#: template-parts/home/tips.php:43
+msgid "Dive into in-depth reviews of the best skincare products, from serums to moisturisers."
+msgstr "اكتشف مراجعات مفصّلة لأفضل منتجات العناية، من السيروم إلى الكريمات المرطّبة."
+
+#: template-parts/home/tips.php:44
+msgid "We break down the benefits, ingredients and how they fit into your routine."
+msgstr "نشرح فوائدها ومكوّناتها وكيف تندرج في روتينك."
+
+#: template-parts/product-detail.php:25
+msgid "Description"
+msgstr "الوصف"
+
+#: template-parts/product-detail.php:26
+msgid "Benefits"
+msgstr "الفوائد"
+
+#: template-parts/product-detail.php:27
+msgid "How to use"
+msgstr "طريقة الاستعمال"
+
+#: template-parts/product-detail.php:28
+msgid "Key ingredients"
+msgstr "المكوّنات الأساسية"
+
+#. translators: %d: picture number.
+#: template-parts/product-detail.php:38
+#, php-format
+msgid "Show picture %d"
+msgstr "عرض الصورة %d"
+
+#. translators: %d: number of reviews.
+#: template-parts/product-detail.php:84
+#, php-format
+msgid "(%d review)"
+msgid_plural "(%d reviews)"
+msgstr[0] "(%d تقييم)"
+msgstr[1] "(تقييم واحد)"
+msgstr[2] "(تقييمان)"
+msgstr[3] "(%d تقييمات)"
+msgstr[4] "(%d تقييمًا)"
+msgstr[5] "(%d تقييم)"
+
+#: template-parts/product-detail.php:103
+msgid "One time purchase"
+msgstr "شراء لمرة واحدة"
+
+#: template-parts/product-detail.php:108
+msgid "Cash on delivery"
+msgstr "الدفع عند الاستلام"
+
+#: template-parts/product-detail.php:109
+msgid "Pay when your order arrives, anywhere in Tunisia"
+msgstr "ادفع عند وصول طلبك، في أي مكان في تونس"
+
+#: template-parts/product-tile.php:31
+msgid "Sale"
+msgstr "تخفيض"
+
+#: template-parts/product-tile.php:33
+msgid "Sold out"
+msgstr "نفدت الكمية"
+
+#: woocommerce/archive-product.php:31
+msgid "Product categories"
+msgstr "فئات المنتجات"
+
+#: woocommerce/archive-product.php:32
+msgid "All"
+msgstr "الكل"
+
+#: woocommerce/content-single-product.php:41
+msgid "You may also like"
+msgstr "قد يعجبك أيضًا"
