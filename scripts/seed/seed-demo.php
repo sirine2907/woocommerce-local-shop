@@ -521,8 +521,8 @@ $contact = seed_page(
 		'ar' => 'اتصل بنا',
 	),
 	array(
-		'fr' => '<p>Une question sur votre peau ou votre commande ? Écrivez à hello@example.test ou envoyez-nous un message sur WhatsApp. Nous répondons sous 24 heures.</p>',
-		'ar' => '<p>لديك سؤال عن بشرتك أو طلبك؟ راسلنا على hello@example.test أو عبر واتساب. نردّ خلال يوم واحد.</p>',
+		'fr' => '<p>Une question sur votre peau ou votre commande ? Appelez-nous, écrivez-nous ou envoyez un message sur WhatsApp. Nous répondons sous 24 heures, du lundi au samedi.</p>[shop_contact]',
+		'ar' => '<p>لديك سؤال عن بشرتك أو طلبك؟ اتصل بنا أو راسلنا أو أرسل رسالة عبر واتساب. نردّ خلال يوم واحد، من الاثنين إلى السبت.</p>[shop_contact]',
 	)
 );
 
@@ -647,9 +647,60 @@ shop_extras_create_default_zones();
 update_option( 'woocommerce_coming_soon', 'no' );
 update_option( 'woocommerce_store_pages_only', 'no' );
 
+// Tunisian dinar, written the local way: 38,000 TND.
+update_option( 'woocommerce_currency', 'TND' );
+update_option( 'woocommerce_currency_pos', 'right_space' );
+update_option( 'woocommerce_price_num_decimals', '3' );
+update_option( 'woocommerce_price_decimal_sep', ',' );
+update_option( 'woocommerce_price_thousand_sep', ' ' );
+
+// Sell and deliver in Tunisia only, no taxes on top of the shown prices.
+update_option( 'woocommerce_default_country', 'TN:TN51' );
+update_option( 'woocommerce_allowed_countries', 'specific' );
+update_option( 'woocommerce_specific_allowed_countries', array( 'TN' ) );
+update_option( 'woocommerce_ship_to_countries', 'specific' );
+update_option( 'woocommerce_specific_ship_to_countries', array( 'TN' ) );
+update_option( 'woocommerce_calc_taxes', 'no' );
+update_option( 'woocommerce_weight_unit', 'kg' );
+update_option( 'woocommerce_dimension_unit', 'cm' );
+
+// Guests can order without an account, most customers order once.
+update_option( 'woocommerce_enable_guest_checkout', 'yes' );
+update_option( 'woocommerce_enable_signup_and_login_from_checkout', 'no' );
+update_option( 'woocommerce_checkout_company_field', 'hidden' );
+update_option( 'woocommerce_checkout_address_2_field', 'optional' );
+
+// Cash on delivery is how most Tunisians pay online.
+update_option(
+	'woocommerce_cod_settings',
+	array(
+		'enabled'            => 'yes',
+		'title'              => 'Paiement à la livraison',
+		'description'        => 'Payez en espèces à la réception de votre commande.',
+		'instructions'       => 'Paiement en espèces à la livraison.',
+		'enable_for_methods' => array(),
+		'enable_for_virtual' => 'no',
+	)
+);
+
+// Demo contact details (WooCommerce > Settings > General). The .example domain can never be a real inbox.
+update_option( 'woocommerce_store_address', 'Avenue Habib Bourguiba' );
+update_option( 'woocommerce_store_city', 'Sousse' );
+update_option( 'woocommerce_store_postcode', '4000' );
+update_option( 'shop_extras_phone', '+216 73 000 000' );
+update_option( 'shop_extras_whatsapp', '+216 20 000 000' );
+update_option( 'shop_extras_email', 'bonjour@sahelia.example' );
+
+// Site language, time zone and dates.
+update_option( 'timezone_string', 'Africa/Tunis' );
+update_option( 'date_format', 'j F Y' );
+update_option( 'time_format', 'H:i' );
+update_option( 'start_of_week', 1 );
+
 // Working name for the big wordmark, change it in Settings > General.
-if ( 'Local Shop' === get_option( 'blogname' ) ) {
-	update_option( 'blogname', 'Aesthetique' );
+if ( in_array( get_option( 'blogname' ), array( 'Local Shop', 'Aesthetique' ), true ) ) {
+	update_option( 'blogname', 'Sahelia' );
+	update_option( 'blogdescription', 'Soins simples et honnêtes, faits pour le soleil du Sahel' );
 }
 
 flush_rewrite_rules();
