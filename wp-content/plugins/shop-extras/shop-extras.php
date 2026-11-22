@@ -20,6 +20,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 define( 'SHOP_EXTRAS_VERSION', '0.1.0' );
 
+require_once __DIR__ . '/includes/phone.php';
+require_once __DIR__ . '/includes/store-contact.php';
 require_once __DIR__ . '/includes/product-fields.php';
 require_once __DIR__ . '/includes/governorates.php';
 require_once __DIR__ . '/includes/delivery-zones.php';

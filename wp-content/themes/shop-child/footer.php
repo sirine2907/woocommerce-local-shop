@@ -10,6 +10,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $cart_url = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : '';
+
+// Phone, WhatsApp and email come from WooCommerce > Settings > General (shop-extras plugin).
+$contact = function_exists( 'shop_extras_contact' ) ? shop_extras_contact() : array(
+	'phone'         => '',
+	'phone_link'    => '',
+	'whatsapp_link' => '',
+	'email'         => '',
+);
 ?>
 </main>
 
@@ -70,8 +78,15 @@ $cart_url = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : '';
 				<h2><?php esc_html_e( 'Visit us', 'shop-child' ); ?></h2>
 				<ul>
 					<li><?php esc_html_e( 'Sousse, Tunisia', 'shop-child' ); ?></li>
-					<li><a href="tel:+21600000000" dir="ltr">+216 00 000 000</a></li>
-					<li><a href="mailto:hello@example.test">hello@example.test</a></li>
+					<?php if ( $contact['phone'] ) : ?>
+						<li><a href="<?php echo esc_url( $contact['phone_link'] ); ?>" dir="ltr"><?php echo esc_html( $contact['phone'] ); ?></a></li>
+					<?php endif; ?>
+					<?php if ( $contact['whatsapp_link'] ) : ?>
+						<li><a href="<?php echo esc_url( $contact['whatsapp_link'] ); ?>" rel="noopener" target="_blank">WhatsApp</a></li>
+					<?php endif; ?>
+					<?php if ( $contact['email'] ) : ?>
+						<li><a href="mailto:<?php echo esc_attr( antispambot( $contact['email'] ) ); ?>"><?php echo esc_html( antispambot( $contact['email'] ) ); ?></a></li>
+					<?php endif; ?>
 					<li><?php esc_html_e( 'Cash on delivery, all of Tunisia', 'shop-child' ); ?></li>
 				</ul>
 			</div>
