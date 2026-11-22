@@ -22,7 +22,7 @@ $tips_product  = $tips_products ? $tips_products[0] : null;
 ?>
 <section class="tips">
 	<div class="tips__photo">
-		<?php shop_child_photo( 'tips-smile', __( 'Woman smiling and touching her face', 'shop-child' ), 'warm', 'photo--fill' ); ?>
+		<?php shop_child_photo( 'tips-smile', __( 'A clay mask brushed onto a woman’s face', 'shop-child' ), 'warm', 'photo--fill' ); ?>
 	</div>
 
 	<div class="tips__panel">

@@ -38,9 +38,10 @@ function shop_child_tint( $product ) {
  * @param string $alt   Alt text for the real photo.
  * @param string $tone  Placeholder tone: warm, rose, sand, cool or deep.
  * @param string $extra_class Extra CSS classes.
+ * @param bool   $eager Load right away (photos in the first screen) instead of lazily.
  * @return void
  */
-function shop_child_photo( $slot, $alt = '', $tone = 'warm', $extra_class = '' ) {
+function shop_child_photo( $slot, $alt = '', $tone = 'warm', $extra_class = '', $eager = false ) {
 	$dir     = get_theme_file_path( 'assets/img/photos/' );
 	$classes = trim( 'photo ' . $extra_class );
 
@@ -52,12 +53,13 @@ function shop_child_photo( $slot, $alt = '', $tone = 'warm', $extra_class = '' )
 
 		$size = wp_getimagesize( $file );
 		printf(
-			'<figure class="%1$s"><img src="%2$s" alt="%3$s" width="%4$d" height="%5$d" loading="lazy" decoding="async"></figure>',
+			'<figure class="%1$s"><img src="%2$s" alt="%3$s" width="%4$d" height="%5$d" %6$s decoding="async"></figure>',
 			esc_attr( $classes ),
 			esc_url( get_theme_file_uri( 'assets/img/photos/' . $slot . '.' . $ext ) ),
 			esc_attr( $alt ),
 			$size ? (int) $size[0] : 800,
-			$size ? (int) $size[1] : 1000
+			$size ? (int) $size[1] : 1000,
+			$eager ? 'fetchpriority="high"' : 'loading="lazy"'
 		);
 		return;
 	}

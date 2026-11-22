@@ -22,12 +22,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	</header>
 
 	<div class="skin__collage">
-		<div class="skin__a"><?php shop_child_photo( 'skin-texture', __( 'Close-up of cream on a cheek', 'shop-child' ), 'sand' ); ?></div>
+		<div class="skin__a"><?php shop_child_photo( 'skin-texture', __( 'An amber serum bottle in the sun', 'shop-child' ), 'sand' ); ?></div>
 		<div class="skin__b">
-			<?php shop_child_photo( 'skin-hand', __( 'A hand holding a bottle', 'shop-child' ), 'cool' ); ?>
+			<?php shop_child_photo( 'skin-hand', __( 'A hand holding a small dropper bottle', 'shop-child' ), 'cool' ); ?>
 			<p><?php esc_html_e( 'In-depth reviews of popular products, including pros, cons and personal experiences.', 'shop-child' ); ?></p>
 		</div>
-		<div class="skin__c"><?php shop_child_photo( 'skin-jar', __( 'A jar held in a hand', 'shop-child' ), 'rose' ); ?></div>
-		<div class="skin__d"><?php shop_child_photo( 'skin-dropper', __( 'Serum being dropped onto skin', 'shop-child' ), 'cool' ); ?></div>
+		<div class="skin__c"><?php shop_child_photo( 'skin-jar', __( 'Face oil on a wooden tray with eucalyptus', 'shop-child' ), 'rose' ); ?></div>
+		<div class="skin__d"><?php shop_child_photo( 'skin-dropper', __( 'Oil dropped from a bottle into a palm', 'shop-child' ), 'cool' ); ?></div>
 	</div>
 </section>

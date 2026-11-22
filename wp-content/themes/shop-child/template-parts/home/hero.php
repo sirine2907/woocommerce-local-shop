@@ -19,7 +19,7 @@ $hero_product  = $hero_products ? $hero_products[0] : null;
 ?>
 <section class="hero" aria-label="<?php esc_attr_e( 'Highlights', 'shop-child' ); ?>">
 	<div class="hero__panel hero__panel--one">
-		<?php shop_child_photo( 'hero-face', __( 'Woman smiling and holding a jar of face cream', 'shop-child' ), 'warm', 'photo--fill' ); ?>
+		<?php shop_child_photo( 'hero-face', __( 'Woman with a face mask holding half an avocado', 'shop-child' ), 'warm', 'photo--fill', true ); ?>
 		<div class="hero__frame">
 			<p class="hero__label"><?php echo wp_kses( __( 'Daily<br>Skincare', 'shop-child' ), array( 'br' => array() ) ); ?></p>
 			<dl class="hero__meta">
@@ -36,7 +36,7 @@ $hero_product  = $hero_products ? $hero_products[0] : null;
 	</div>
 
 	<div class="hero__panel hero__panel--two">
-		<?php shop_child_photo( 'hero-hand', __( 'A hand holding a skincare bottle', 'shop-child' ), 'cool', 'photo--fill' ); ?>
+		<?php shop_child_photo( 'hero-hand', __( 'A white serum bottle on marble', 'shop-child' ), 'cool', 'photo--fill', true ); ?>
 		<div class="hero__frame hero__frame--window">
 			<?php if ( $hero_product ) : ?>
 				<a class="hero__chip" href="<?php echo esc_url( get_permalink( $hero_product->get_id() ) ); ?>">

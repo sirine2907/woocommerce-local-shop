@@ -10,5 +10,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 ?>
 <section class="closing" aria-label="<?php esc_attr_e( 'Our promise', 'shop-child' ); ?>">
-	<?php shop_child_photo( 'closing', __( 'A woman holding a skincare jar to her chin', 'shop-child' ), 'rose', 'photo--fill' ); ?>
+	<?php shop_child_photo( 'closing', __( 'Woman relaxing with a cream mask on her face', 'shop-child' ), 'rose', 'photo--fill' ); ?>
 </section>
