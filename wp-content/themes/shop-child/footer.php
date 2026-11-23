@@ -93,11 +93,41 @@ $contact = function_exists( 'shop_extras_contact' ) ? shop_extras_contact() : ar
 		</div>
 	</div>
 
+	<div class="site-footer__legal">
+		<p>&copy; <?php echo esc_html( gmdate( 'Y' ) . ' ' . shop_child_wordmark() ); ?></p>
+		<ul>
+			<?php
+			foreach ( array( 'conditions-generales-de-vente', 'livraison-et-retours', 'politique-de-confidentialite', 'mentions-legales' ) as $legal_slug ) :
+				$legal_page = shop_child_page( $legal_slug );
+				if ( $legal_page ) :
+					?>
+					<li><a href="<?php echo esc_url( get_permalink( $legal_page ) ); ?>"><?php echo esc_html( get_the_title( $legal_page ) ); ?></a></li>
+					<?php
+				endif;
+			endforeach;
+			?>
+		</ul>
+	</div>
+
 	<div class="site-footer__brand">
 		<p class="site-footer__tag"><?php esc_html_e( 'Tips for eco-friendly skincare', 'shop-child' ); ?></p>
 		<p class="site-wordmark site-wordmark--footer"><?php echo esc_html( shop_child_wordmark() ); ?></p>
 	</div>
 </footer>
+
+<?php
+// The shop only sets the cookies it needs (cart, language), so this is a notice, not a consent form.
+$privacy_page = shop_child_page( 'politique-de-confidentialite' );
+?>
+<div class="cookie-note" role="region" aria-label="<?php esc_attr_e( 'Cookies', 'shop-child' ); ?>" hidden>
+	<p>
+		<?php esc_html_e( 'We only use the cookies the shop needs to work: your bag and your language.', 'shop-child' ); ?>
+		<?php if ( $privacy_page ) : ?>
+			<a href="<?php echo esc_url( get_permalink( $privacy_page ) ); ?>"><?php esc_html_e( 'Learn more', 'shop-child' ); ?></a>
+		<?php endif; ?>
+	</p>
+	<button type="button" class="cookie-note__ok"><?php esc_html_e( 'OK', 'shop-child' ); ?></button>
+</div>
 
 <?php wp_footer(); ?>
 </body>

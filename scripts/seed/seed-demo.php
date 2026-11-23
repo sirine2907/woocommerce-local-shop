@@ -526,6 +526,98 @@ $contact = seed_page(
 	)
 );
 
+// ---------------------------------------------------------------------------
+// Legal pages. Demo wording based on Tunisian law (loi n° 2000-83 on electronic commerce,
+// loi organique n° 2004-63 on personal data). The shop owner must check them with a lawyer
+// and fill in the real company details before going live.
+// ---------------------------------------------------------------------------
+$terms = seed_page(
+	'conditions-generales-de-vente',
+	array(
+		'fr' => 'Conditions générales de vente',
+		'ar' => 'الشروط العامة للبيع',
+	),
+	array(
+		'fr' => '<h2>1. Objet</h2><p>Ces conditions s’appliquent à toute commande passée sur ce site par un client résidant en Tunisie. Passer commande vaut acceptation de ces conditions.</p>'
+			. '<h2>2. Prix</h2><p>Les prix sont indiqués en dinars tunisiens (TND), toutes taxes comprises. Les frais de livraison sont affichés avant la validation de la commande.</p>'
+			. '<h2>3. Commande</h2><p>La commande est confirmée par e-mail ou par téléphone. Nous pouvons annuler une commande si le produit n’est plus disponible ou si les coordonnées données sont incomplètes ; vous en êtes alors prévenu.</p>'
+			. '<h2>4. Paiement</h2><p>Le paiement se fait en espèces à la livraison ou par virement bancaire avant l’expédition.</p>'
+			. '<h2>5. Livraison</h2><p>Nous livrons dans les 24 gouvernorats, en 2 à 5 jours ouvrables. Les tarifs dépendent de la région et la livraison est offerte dès 150 TND d’achat. Voir la page <a href="/livraison-et-retours/">Livraison et retours</a>.</p>'
+			. '<h2>6. Droit de rétractation</h2><p>Conformément à l’article 30 de la loi n° 2000-83, vous disposez de 10 jours ouvrables à compter de la réception pour retourner un produit non ouvert. Le remboursement est fait sous 10 jours après réception du retour.</p>'
+			. '<h2>7. Réclamations</h2><p>Pour toute question ou réclamation, contactez-nous via la page <a href="/contact/">Contact</a>.</p>',
+		'ar' => '<h2>1. الموضوع</h2><p>تنطبق هذه الشروط على كل طلب يتمّ عبر هذا الموقع من قبل حريف مقيم في تونس. إتمام الطلب يعني قبول هذه الشروط.</p>'
+			. '<h2>2. الأسعار</h2><p>الأسعار معروضة بالدينار التونسي وتشمل جميع الأداءات. تُعرض مصاريف التوصيل قبل تأكيد الطلب.</p>'
+			. '<h2>3. الطلب</h2><p>يتمّ تأكيد الطلب عبر البريد الإلكتروني أو الهاتف. يمكننا إلغاء الطلب إذا لم يعد المنتج متوفّرًا أو إذا كانت المعطيات ناقصة، وسنعلمك بذلك.</p>'
+			. '<h2>4. الدفع</h2><p>يتمّ الدفع نقدًا عند الاستلام أو بتحويل بنكي قبل الإرسال.</p>'
+			. '<h2>5. التوصيل</h2><p>نوصّل إلى الولايات الـ24 في أجل من 2 إلى 5 أيام عمل. تختلف المصاريف حسب الجهة، والتوصيل مجاني ابتداءً من 150 دينارًا.</p>'
+			. '<h2>6. حقّ التراجع</h2><p>طبقًا للفصل 30 من القانون عدد 83 لسنة 2000، لديك 10 أيام عمل من تاريخ الاستلام لإرجاع منتج غير مفتوح. يتمّ الاسترجاع في أجل 10 أيام من استلامنا للمنتج.</p>'
+			. '<h2>7. الشكاوى</h2><p>لأيّ سؤال أو شكوى، تواصل معنا عبر صفحة «اتصل بنا».</p>',
+	)
+);
+$legal = seed_page(
+	'mentions-legales',
+	array(
+		'fr' => 'Mentions légales',
+		'ar' => 'البيانات القانونية',
+	),
+	array(
+		'fr' => '<p><strong>Éditeur :</strong> Sahelia (boutique de démonstration), Avenue Habib Bourguiba, 4000 Sousse, Tunisie.</p>'
+			. '<p><strong>Identifiant fiscal / RNE :</strong> à compléter par le commerçant.</p>'
+			. '<p><strong>Contact :</strong> voir la page <a href="/contact/">Contact</a>.</p>'
+			. '<p><strong>Hébergement :</strong> à compléter (nom et adresse de l’hébergeur).</p>'
+			. '<p><strong>Photos :</strong> Unsplash (licence Unsplash) et visuels produits réalisés pour la boutique.</p>',
+		'ar' => '<p><strong>الناشر:</strong> Sahelia (متجر تجريبي)، شارع الحبيب بورقيبة، 4000 سوسة، تونس.</p>'
+			. '<p><strong>المعرّف الجبائي / السجل الوطني للمؤسسات:</strong> يُكمله التاجر.</p>'
+			. '<p><strong>الاتصال:</strong> انظر صفحة «اتصل بنا».</p>'
+			. '<p><strong>الاستضافة:</strong> يُكمل لاحقًا (اسم المستضيف وعنوانه).</p>'
+			. '<p><strong>الصور:</strong> Unsplash (رخصة Unsplash) وصور منتجات أُنجزت للمتجر.</p>',
+	)
+);
+$privacy = seed_page(
+	'politique-de-confidentialite',
+	array(
+		'fr' => 'Politique de confidentialité',
+		'ar' => 'سياسة الخصوصية',
+	),
+	array(
+		'fr' => '<h2>Données collectées</h2><p>Pour traiter votre commande, nous collectons votre nom, votre téléphone, votre adresse de livraison et, si vous le donnez, votre e-mail.</p>'
+			. '<h2>Utilisation</h2><p>Ces données servent uniquement à préparer, livrer et suivre votre commande. Elles sont transmises au livreur et ne sont jamais vendues.</p>'
+			. '<h2>Durée de conservation</h2><p>Les commandes sont gardées le temps exigé par la loi comptable, les comptes clients jusqu’à leur suppression.</p>'
+			. '<h2>Cookies</h2><p>Le site utilise seulement les cookies nécessaires à son fonctionnement : le panier et la langue choisie. Aucun cookie publicitaire ni de mesure d’audience.</p>'
+			. '<h2>Vos droits</h2><p>Conformément à la loi organique n° 2004-63, vous pouvez accéder à vos données, les corriger ou demander leur suppression en nous écrivant via la page <a href="/contact/">Contact</a>.</p>',
+		'ar' => '<h2>المعطيات التي نجمعها</h2><p>لمعالجة طلبك نجمع اسمك ورقم هاتفك وعنوان التوصيل، وبريدك الإلكتروني إن قدّمته.</p>'
+			. '<h2>الاستعمال</h2><p>تُستعمل هذه المعطيات فقط لتحضير طلبك وتوصيله ومتابعته. تُرسل إلى عون التوصيل ولا تُباع أبدًا.</p>'
+			. '<h2>مدّة الحفظ</h2><p>تُحفظ الطلبات طوال المدّة التي يفرضها القانون المحاسبي، وتُحفظ الحسابات إلى حين حذفها.</p>'
+			. '<h2>ملفات تعريف الارتباط</h2><p>يستعمل الموقع فقط الملفات الضرورية لعمله: السلة واللغة المختارة. لا توجد ملفات إشهارية أو لقياس عدد الزوار.</p>'
+			. '<h2>حقوقك</h2><p>طبقًا للقانون الأساسي عدد 63 لسنة 2004، يمكنك الاطّلاع على معطياتك أو تصحيحها أو طلب حذفها بمراسلتنا عبر صفحة «اتصل بنا».</p>',
+	)
+);
+$returns = seed_page(
+	'livraison-et-retours',
+	array(
+		'fr' => 'Livraison et retours',
+		'ar' => 'التوصيل والإرجاع',
+	),
+	array(
+		'fr' => '<h2>Délais</h2><p>Les commandes passées avant 14 h sont préparées le jour même. Comptez 1 à 2 jours ouvrables pour le Sahel et le Grand Tunis, 3 à 5 jours pour le reste du pays.</p>'
+			. '<h2>Tarifs</h2><p>Le prix dépend de votre gouvernorat et s’affiche au moment de la commande. La livraison est offerte dès 150 TND d’achat.</p>'
+			. '<h2>Paiement à la livraison</h2><p>Vous payez en espèces au livreur. Merci de préparer le montant exact.</p>'
+			. '<h2>Retours</h2><p>Un produit non ouvert peut être retourné sous 10 jours ouvrables. Contactez-nous avant de le renvoyer. Un produit abîmé à la livraison est échangé sans frais.</p>',
+		'ar' => '<h2>الآجال</h2><p>الطلبات قبل الساعة الثانية بعد الظهر تُحضّر في نفس اليوم. احسب يومًا إلى يومين للساحل وتونس الكبرى، ومن 3 إلى 5 أيام لبقية الولايات.</p>'
+			. '<h2>المصاريف</h2><p>يختلف السعر حسب ولايتك ويظهر عند إتمام الطلب. التوصيل مجاني ابتداءً من 150 دينارًا.</p>'
+			. '<h2>الدفع عند الاستلام</h2><p>تدفع نقدًا لعون التوصيل. يُرجى تحضير المبلغ بالضبط.</p>'
+			. '<h2>الإرجاع</h2><p>يمكن إرجاع منتج غير مفتوح في أجل 10 أيام عمل. تواصل معنا قبل الإرسال. يُستبدل المنتج المتضرّر عند التوصيل دون مصاريف.</p>',
+	)
+);
+
+// WooCommerce shows "I accept the terms" on the checkout, WordPress links the privacy page.
+update_option( 'woocommerce_terms_page_id', $terms['fr'] );
+update_option( 'wp_page_for_privacy_policy', $privacy['fr'] );
+$default_privacy = get_page_by_path( 'privacy-policy' );
+if ( $default_privacy ) {
+	wp_delete_post( $default_privacy->ID, true );
+}
+
 // WooCommerce pages: French titles and slugs, plus an Arabic copy linked as translation.
 // The shop page stays French only, see shop-extras/includes/multilingual.php.
 $shop_page_id = wc_get_page_id( 'shop' );

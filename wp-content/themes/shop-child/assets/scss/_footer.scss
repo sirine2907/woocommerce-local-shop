@@ -43,6 +43,28 @@
 	}
 }
 
+.site-footer__legal {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 8px 24px;
+	margin-top: clamp(32px, 4vw, 56px);
+	padding: 16px $gutter 0;
+	border-top: 1px solid $line;
+	font-size: 12px;
+	color: $muted;
+
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 20px;
+	}
+
+	a:hover {
+		color: $ink;
+	}
+}
+
 .site-footer__brand {
 	display: flex;
 	align-items: flex-end;
@@ -86,5 +108,49 @@
 
 	.site-wordmark--footer {
 		width: 100%;
+	}
+}
+
+// Small cookie note in the corner, shown until the visitor clicks OK.
+.cookie-note {
+	position: fixed;
+	inset-inline-start: 16px;
+	bottom: 16px;
+	z-index: 50;
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	max-width: min(420px, calc(100vw - 32px));
+	padding: 14px 16px;
+	background: $ink;
+	color: $paper;
+	border-radius: 12px;
+	font-size: 12px;
+	line-height: 1.5;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+
+	&[hidden] {
+		display: none;
+	}
+
+	a {
+		text-decoration: underline;
+	}
+}
+
+.cookie-note__ok {
+	flex: 0 0 auto;
+	padding: 8px 16px;
+	border: 0;
+	border-radius: 999px;
+	background: $paper;
+	color: $ink;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+
+	&:focus-visible {
+		outline: 2px solid $accent;
+		outline-offset: 2px;
 	}
 }

@@ -83,4 +83,28 @@
 			} );
 		} );
 	} );
+
+	// ----- Cookie note -----
+	// Shown once, the choice is kept in localStorage (no cookie needed for that).
+	var cookieNote = document.querySelector( '.cookie-note' );
+	if ( cookieNote ) {
+		var seen = false;
+		try {
+			seen = '1' === window.localStorage.getItem( 'shopCookieNote' );
+		} catch ( error ) {
+			seen = false;
+		}
+
+		if ( ! seen ) {
+			cookieNote.hidden = false;
+			cookieNote.querySelector( '.cookie-note__ok' ).addEventListener( 'click', function () {
+				cookieNote.hidden = true;
+				try {
+					window.localStorage.setItem( 'shopCookieNote', '1' );
+				} catch ( error ) {
+					// Private mode: the note shows again next visit, that is fine.
+				}
+			} );
+		}
+	}
 }() );
