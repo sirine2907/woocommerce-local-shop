@@ -129,6 +129,24 @@ function shop_extras_translate_cod_settings( $settings ) {
 add_filter( 'option_woocommerce_cod_settings', 'shop_extras_translate_cod_settings' );
 
 /**
+ * Bank transfer texts in the visitor's language, same idea as cash on delivery above.
+ *
+ * @param mixed $settings Saved gateway settings.
+ * @return mixed
+ */
+function shop_extras_translate_bacs_settings( $settings ) {
+	if ( ! is_array( $settings ) || ( is_admin() && ! wp_doing_ajax() ) || ! did_action( 'init' ) ) {
+		return $settings;
+	}
+
+	$settings['title']        = __( 'Bank transfer', 'shop-extras' );
+	$settings['description']  = __( 'Pay by bank transfer. We send the order once the money has arrived.', 'shop-extras' );
+	$settings['instructions'] = __( 'Use your order number as the transfer reference. We ship as soon as the payment arrives, usually within 1 to 2 working days.', 'shop-extras' );
+	return $settings;
+}
+add_filter( 'option_woocommerce_bacs_settings', 'shop_extras_translate_bacs_settings' );
+
+/**
  * Delivery option names in the visitor's language.
  *
  * Runs when the name is shown, so rates WooCommerce saved in the session are translated too.

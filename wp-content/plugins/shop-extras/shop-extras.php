@@ -25,6 +25,7 @@ require_once __DIR__ . '/includes/store-contact.php';
 require_once __DIR__ . '/includes/product-fields.php';
 require_once __DIR__ . '/includes/governorates.php';
 require_once __DIR__ . '/includes/delivery-zones.php';
+require_once __DIR__ . '/includes/checkout.php';
 require_once __DIR__ . '/includes/multilingual.php';
 
 register_activation_hook( __FILE__, 'shop_extras_activate' );
