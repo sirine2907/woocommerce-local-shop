@@ -618,6 +618,35 @@ if ( $default_privacy ) {
 	wp_delete_post( $default_privacy->ID, true );
 }
 
+// The theme styles the cart and checkout blocks. A WP-CLI install can create the older
+// shortcode pages instead, so swap them for WooCommerce's default block content.
+/**
+ * Gives the seed access to WooCommerce's default cart and checkout block content.
+ */
+class Seed_WC_Pages extends WC_Install {
+	/**
+	 * Default block content for a page.
+	 *
+	 * @param string $page cart or checkout.
+	 * @return string
+	 */
+	public static function block_content( $page ) {
+		return 'cart' === $page ? self::get_cart_block_content() : self::get_checkout_block_content();
+	}
+}
+foreach ( array( 'cart', 'checkout' ) as $block_page ) {
+	$block_page_id = (int) get_option( 'woocommerce_' . $block_page . '_page_id' );
+	if ( $block_page_id > 0 && has_shortcode( get_post_field( 'post_content', $block_page_id ), 'woocommerce_' . $block_page ) ) {
+		wp_update_post(
+			array(
+				'ID'           => $block_page_id,
+				'post_content' => Seed_WC_Pages::block_content( $block_page ),
+			)
+		);
+		WP_CLI::log( 'changed ' . $block_page . ' page to blocks' );
+	}
+}
+
 // WooCommerce pages: French titles and slugs, plus an Arabic copy linked as translation.
 // The shop page stays French only, see shop-extras/includes/multilingual.php.
 $shop_page_id = wc_get_page_id( 'shop' );
@@ -760,6 +789,7 @@ update_option( 'woocommerce_dimension_unit', 'cm' );
 update_option( 'woocommerce_enable_guest_checkout', 'yes' );
 update_option( 'woocommerce_enable_signup_and_login_from_checkout', 'no' );
 update_option( 'woocommerce_checkout_company_field', 'hidden' );
+update_option( 'woocommerce_checkout_phone_field', 'required' ); // The courier calls before delivering.
 update_option( 'woocommerce_checkout_address_2_field', 'optional' );
 
 // Cash on delivery is how most Tunisians pay online.
@@ -775,6 +805,47 @@ update_option(
 	)
 );
 
+// Bank transfer for customers who prefer to pay before delivery. The account below is a demo one.
+update_option(
+	'woocommerce_bacs_settings',
+	array(
+		'enabled'      => 'yes',
+		'title'        => 'Virement bancaire',
+		'description'  => 'Payez par virement. Nous envoyons la commande dès réception du paiement.',
+		'instructions' => 'Indiquez votre numéro de commande comme référence du virement.',
+	)
+);
+update_option(
+	'woocommerce_bacs_accounts',
+	array(
+		array(
+			'account_name'   => 'Sahelia SARL (démo)',
+			'account_number' => '00 000 0000000000000 00',
+			'bank_name'      => 'Banque de démonstration',
+			'sort_code'      => '',
+			'iban'           => 'TN59 0000 0000 0000 0000 0000',
+			'bic'            => '',
+		),
+	)
+);
+
+// Cash on delivery first, it is what most customers pick.
+update_option(
+	'woocommerce_gateway_order',
+	array(
+		'cod'  => 0,
+		'bacs' => 1,
+	)
+);
+
+// Order emails in the shop colours.
+update_option( 'woocommerce_email_from_name', 'Sahelia' );
+update_option( 'woocommerce_email_base_color', '#e8421e' );
+update_option( 'woocommerce_email_background_color', '#f4f4f3' );
+update_option( 'woocommerce_email_body_background_color', '#ffffff' );
+update_option( 'woocommerce_email_text_color', '#0e0e0e' );
+update_option( 'woocommerce_email_footer_text', 'Sahelia, soins simples livrés partout en Tunisie. Paiement à la livraison.' );
+
 // Demo contact details (WooCommerce > Settings > General). The .example domain can never be a real inbox.
 update_option( 'woocommerce_store_address', 'Avenue Habib Bourguiba' );
 update_option( 'woocommerce_store_city', 'Sousse' );
@@ -782,6 +853,18 @@ update_option( 'woocommerce_store_postcode', '4000' );
 update_option( 'shop_extras_phone', '+216 73 000 000' );
 update_option( 'shop_extras_whatsapp', '+216 20 000 000' );
 update_option( 'shop_extras_email', 'bonjour@sahelia.example' );
+
+// French addresses: /produit/serum-apaisant/, /categorie/serums/.
+update_option(
+	'woocommerce_permalinks',
+	array(
+		'product_base'           => '/produit',
+		'category_base'          => 'categorie',
+		'tag_base'               => 'etiquette',
+		'attribute_base'         => '',
+		'use_verbose_page_rules' => false,
+	)
+);
 
 // Site language, time zone and dates.
 update_option( 'timezone_string', 'Africa/Tunis' );
