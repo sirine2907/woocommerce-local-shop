@@ -106,3 +106,33 @@ function shop_child_trim_head() {
 	remove_action( 'wp_print_styles', 'print_emoji_styles' );
 }
 add_action( 'init', 'shop_child_trim_head' );
+
+/**
+ * Small "S" icon in the browser tab, until a site icon is set in the Customizer.
+ *
+ * @return void
+ */
+function shop_child_favicon() {
+	if ( has_site_icon() ) {
+		return;
+	}
+	printf(
+		'<link rel="icon" href="%s" type="image/svg+xml">' . "\n",
+		esc_url( get_theme_file_uri( 'assets/img/favicon.svg' ) )
+	);
+}
+add_action( 'wp_head', 'shop_child_favicon', 3 );
+
+/**
+ * Picture shown when the home page or a page without its own image is shared.
+ *
+ * @param string $url Image URL from the plugin.
+ * @return string
+ */
+function shop_child_share_image( $url ) {
+	if ( $url ) {
+		return $url;
+	}
+	return get_theme_file_uri( 'assets/img/photos/hero-face.webp' );
+}
+add_filter( 'shop_extras_default_share_image', 'shop_child_share_image' );

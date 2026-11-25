@@ -878,5 +878,14 @@ if ( in_array( get_option( 'blogname' ), array( 'Local Shop', 'Aesthetique' ), t
 	update_option( 'blogdescription', 'Soins simples et honnêtes, faits pour le soleil du Sahel' );
 }
 
+// Arabic version of the tagline, kept in Polylang's string translations (Languages > Translations).
+$ar_language = PLL()->model->get_language( 'ar' );
+if ( $ar_language ) {
+	$ar_strings = new PLL_MO();
+	$ar_strings->import_from_db( $ar_language );
+	$ar_strings->add_entry( $ar_strings->make_entry( get_option( 'blogdescription' ), 'عناية بسيطة وصادقة، مصنوعة لشمس الساحل' ) );
+	$ar_strings->export_to_db( $ar_language );
+}
+
 flush_rewrite_rules();
 WP_CLI::success( 'Demo data ready.' );
