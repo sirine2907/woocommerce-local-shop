@@ -33,9 +33,15 @@
 	}
 
 	li {
-		margin-bottom: 4px;
+		margin-bottom: 2px;
 		font-size: 12px;
 		color: $muted;
+	}
+
+	// At least 24px high, so the links are easy to tap on a phone.
+	a {
+		display: inline-block;
+		padding-block: 4px;
 	}
 
 	a:hover {
@@ -57,7 +63,12 @@
 	ul {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 4px 20px;
+		gap: 0 20px;
+	}
+
+	a {
+		display: inline-block;
+		padding-block: 4px;
 	}
 
 	a:hover {

@@ -7,8 +7,8 @@ $panel: #fafaf9;
 $white: #fff;
 $muted: #6a6a68;
 $line: rgba(14, 14, 14, 0.14);
-$accent: #e8421e;
-$accent-dark: #c93414;
+$accent: #d4381a; // 4.8:1 with white text (WCAG AA). The reference used #e8421e, too light for small text.
+$accent-dark: #b52f12;
 
 $font: 'Inter Tight', 'IBM Plex Sans Arabic', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 

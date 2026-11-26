@@ -840,7 +840,7 @@ update_option(
 
 // Order emails in the shop colours.
 update_option( 'woocommerce_email_from_name', 'Sahelia' );
-update_option( 'woocommerce_email_base_color', '#e8421e' );
+update_option( 'woocommerce_email_base_color', '#d4381a' );
 update_option( 'woocommerce_email_background_color', '#f4f4f3' );
 update_option( 'woocommerce_email_body_background_color', '#ffffff' );
 update_option( 'woocommerce_email_text_color', '#0e0e0e' );

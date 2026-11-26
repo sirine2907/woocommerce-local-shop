@@ -22,9 +22,6 @@ function shop_child_setup() {
 	add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' ) );
 
 	add_theme_support( 'woocommerce' );
-	add_theme_support( 'wc-product-gallery-zoom' );
-	add_theme_support( 'wc-product-gallery-lightbox' );
-	add_theme_support( 'wc-product-gallery-slider' );
 
 	register_nav_menus(
 		array(
@@ -36,6 +33,21 @@ function shop_child_setup() {
 	add_image_size( 'shop_child_tile', 640, 800, false );
 }
 add_action( 'after_setup_theme', 'shop_child_setup' );
+
+/**
+ * Turn off WooCommerce's gallery zoom, slider and lightbox that Astra switches on.
+ *
+ * The product template has its own picture switcher (main.js), so those scripts would
+ * load on every product page for nothing. Runs after Astra's own setup.
+ *
+ * @return void
+ */
+function shop_child_remove_gallery_support() {
+	remove_theme_support( 'wc-product-gallery-zoom' );
+	remove_theme_support( 'wc-product-gallery-lightbox' );
+	remove_theme_support( 'wc-product-gallery-slider' );
+}
+add_action( 'after_setup_theme', 'shop_child_remove_gallery_support', 20 );
 
 /**
  * Load the compiled stylesheet and the small script file.
@@ -53,6 +65,9 @@ function shop_child_enqueue_assets() {
 			wp_dequeue_style( $handle );
 		}
 	}
+
+	// Astra's menu script is not needed either, the header is the child theme's own (main.js).
+	wp_dequeue_script( 'astra-theme-js' );
 
 	$css = get_theme_file_path( 'assets/css/main.css' );
 	if ( file_exists( $css ) ) {
@@ -136,3 +151,28 @@ function shop_child_share_image( $url ) {
 	return get_theme_file_uri( 'assets/img/photos/hero-face.webp' );
 }
 add_filter( 'shop_extras_default_share_image', 'shop_child_share_image' );
+
+/**
+ * Load jQuery and the WooCommerce scripts that need it at the end of the page.
+ *
+ * In the head they block the first paint for about a second on a phone. Nothing in the
+ * page needs them before the HTML is read, and WooCommerce's inline data moves with them.
+ * jquery-migrate (help for very old plugins) is not needed by this shop.
+ *
+ * @return void
+ */
+function shop_child_scripts_to_footer() {
+	if ( is_admin() ) {
+		return;
+	}
+
+	$scripts = wp_scripts();
+	if ( isset( $scripts->registered['jquery'] ) ) {
+		$scripts->registered['jquery']->deps = array_diff( $scripts->registered['jquery']->deps, array( 'jquery-migrate' ) );
+	}
+
+	foreach ( array( 'jquery', 'jquery-core', 'wc-jquery-blockui', 'wc-js-cookie', 'wc-add-to-cart', 'woocommerce', 'wc-cart-fragments', 'wc-single-product' ) as $handle ) {
+		$scripts->add_data( $handle, 'group', 1 );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'shop_child_scripts_to_footer', 100 );

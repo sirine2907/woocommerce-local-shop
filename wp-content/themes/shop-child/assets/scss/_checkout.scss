@@ -665,3 +665,17 @@ body .woocommerce-error a.button {
 .woocommerce-order-received .woocommerce-order > p {
 	margin-top: 20px;
 }
+
+// Buttons from WordPress blocks (empty bag: "Go to the shop", new products).
+.wp-block-button__link,
+.wc-block-grid__product-add-to-cart .wp-block-button__link {
+	background: $ink;
+	color: $paper;
+	border-radius: 999px;
+
+	&:hover,
+	&:focus-visible {
+		background: $accent;
+		color: $white;
+	}
+}
