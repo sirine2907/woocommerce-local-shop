@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-20T15:58:06+00:00\n"
+"POT-Creation-Date: 2026-11-29T22:51:56+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: shop-extras\n"
@@ -29,13 +29,17 @@ msgstr ""
 msgid "Sirine Ayadi"
 msgstr ""
 
+#: includes/checkout.php:42
+msgid "Please enter a Tunisian phone number with 8 digits, for example 22 123 456."
+msgstr ""
+
 #: includes/delivery-zones.php:97
-#: includes/multilingual.php:124
+#: includes/multilingual.php:160
 msgid "Delivery"
 msgstr ""
 
 #: includes/delivery-zones.php:107
-#: includes/multilingual.php:127
+#: includes/multilingual.php:163
 msgid "Free delivery"
 msgstr ""
 
@@ -139,16 +143,28 @@ msgstr ""
 msgid "Governorate"
 msgstr ""
 
-#: includes/multilingual.php:106
+#: includes/multilingual.php:124
 msgid "Cash on delivery"
 msgstr ""
 
-#: includes/multilingual.php:107
+#: includes/multilingual.php:125
 msgid "Pay in cash when your order arrives."
 msgstr ""
 
-#: includes/multilingual.php:108
+#: includes/multilingual.php:126
 msgid "Pay with cash upon delivery."
+msgstr ""
+
+#: includes/multilingual.php:142
+msgid "Bank transfer"
+msgstr ""
+
+#: includes/multilingual.php:143
+msgid "Pay by bank transfer. We send the order once the money has arrived."
+msgstr ""
+
+#: includes/multilingual.php:144
+msgid "Use your order number as the transfer reference. We ship as soon as the payment arrives, usually within 1 to 2 working days."
 msgstr ""
 
 #: includes/product-fields.php:19
@@ -169,4 +185,52 @@ msgstr ""
 
 #: includes/product-fields.php:39
 msgid "Background colour behind the product picture on cards and on the home page."
+msgstr ""
+
+#. translators: %s: shop name.
+#: includes/seo.php:54
+#, php-format
+msgid "All %s skincare: serums, cleansers and moisturisers, delivered across Tunisia with cash on delivery."
+msgstr ""
+
+#. translators: 1: category name, 2: shop name.
+#: includes/seo.php:64
+#, php-format
+msgid "%1$s from %2$s, delivered across Tunisia with cash on delivery."
+msgstr ""
+
+#: includes/store-contact.php:24
+msgid "Shop phone"
+msgstr ""
+
+#: includes/store-contact.php:25
+msgid "Shown in the footer and on the contact page."
+msgstr ""
+
+#: includes/store-contact.php:32
+msgid "WhatsApp number"
+msgstr ""
+
+#: includes/store-contact.php:33
+msgid "Leave empty to hide the WhatsApp link."
+msgstr ""
+
+#: includes/store-contact.php:40
+msgid "Shop email"
+msgstr ""
+
+#: includes/store-contact.php:41
+msgid "Shown to customers. Order emails still come from the address set in the Emails tab."
+msgstr ""
+
+#: includes/store-contact.php:93
+msgid "Phone:"
+msgstr ""
+
+#: includes/store-contact.php:102
+msgid "Message us on WhatsApp"
+msgstr ""
+
+#: includes/store-contact.php:108
+msgid "Email:"
 msgstr ""

@@ -1,4 +1,3 @@
-# This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
 "Project-Id-Version: Shop Child 0.1.0\n"
@@ -6,12 +5,12 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
-"Language: ar\n"
-"Plural-Forms: nplurals=6; plural=(n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n % 100 >= 3 && n % 100 <= 10 ? 3 : n % 100 >= 11 ? 4 : 5);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-11-20T15:58:05+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n % 100 >= 3 && n % 100 <= 10 ? 3 : n % 100 >= 11 ? 4 : 5);\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: shop-child\n"
 
@@ -47,49 +46,50 @@ msgstr "هذه الصفحة لم تعد موجودة. يمكنك زيارة ال
 msgid "Go to the shop"
 msgstr "اذهب إلى المتجر"
 
-#: footer.php:19
+#: footer.php:27
 msgid "Don't let misinformation steer you wrong. We separate fact from fiction to help you understand what really works for your skin."
 msgstr "لا تدع المعلومات الخاطئة تضلّلك. نفصل بين الحقيقة والخرافة لنساعدك على فهم ما يناسب بشرتك فعلًا."
 
-#: footer.php:24
+#: footer.php:32
 #: header.php:79
-#: inc/template-functions.php:224
+#: inc/template-functions.php:226
+#: inc/woocommerce.php:91
 msgid "Shop"
 msgstr "المتجر"
 
-#: footer.php:27
+#: footer.php:35
 msgid "All products"
 msgstr "كل المنتجات"
 
-#: footer.php:49
+#: footer.php:57
 msgid "Help"
 msgstr "مساعدة"
 
-#: footer.php:52
+#: footer.php:60
 msgid "Your bag"
 msgstr "سلّتك"
 
-#: footer.php:53
+#: footer.php:61
 msgid "Checkout"
 msgstr "إتمام الطلب"
 
-#: footer.php:54
+#: footer.php:62
 msgid "My account"
 msgstr "حسابي"
 
-#: footer.php:70
+#: footer.php:78
 msgid "Visit us"
 msgstr "زورونا"
 
-#: footer.php:72
+#: footer.php:80
 msgid "Sousse, Tunisia"
 msgstr "سوسة، تونس"
 
-#: footer.php:75
+#: footer.php:90
 msgid "Cash on delivery, all of Tunisia"
 msgstr "الدفع عند الاستلام في كامل تونس"
 
-#: footer.php:82
+#: footer.php:113
 msgid "Tips for eco-friendly skincare"
 msgstr "نصائح لعناية صديقة للبيئة"
 
@@ -127,7 +127,7 @@ msgid "Menu"
 msgstr "القائمة"
 
 #: header.php:78
-#: inc/template-functions.php:222
+#: inc/template-functions.php:224
 msgid "Home"
 msgstr "الرئيسية"
 
@@ -135,7 +135,7 @@ msgstr "الرئيسية"
 msgid "Account"
 msgstr "الحساب"
 
-#: inc/setup.php:31
+#: inc/setup.php:28
 msgid "Primary menu"
 msgstr "القائمة الرئيسية"
 
@@ -165,17 +165,9 @@ msgstr "الأكثر مبيعًا"
 msgid "Our promise"
 msgstr "وعدنا"
 
-#: template-parts/home/closing.php:13
-msgid "A woman holding a skincare jar to her chin"
-msgstr "امرأة تحمل علبة كريم قرب ذقنها"
-
 #: template-parts/home/hero.php:20
 msgid "Highlights"
 msgstr "مختارات"
-
-#: template-parts/home/hero.php:22
-msgid "Woman smiling and holding a jar of face cream"
-msgstr "امرأة مبتسمة تحمل علبة كريم للوجه"
 
 #: template-parts/home/hero.php:24
 msgid "Daily<br>Skincare"
@@ -199,10 +191,6 @@ msgstr "مناسب لـ"
 msgid "All skin types"
 msgstr "كل أنواع البشرة"
 
-#: template-parts/home/hero.php:39
-msgid "A hand holding a skincare bottle"
-msgstr "يد تحمل قارورة عناية"
-
 #: template-parts/home/hero.php:48
 msgid "New<br>arrivals"
 msgstr "وصل<br>حديثًا"
@@ -223,14 +211,6 @@ msgstr "مستوحاة من"
 msgid "Nature Driven by Results"
 msgstr "الطبيعة، بنتائج ملموسة"
 
-#: template-parts/home/inspired.php:19
-msgid "A serum dropper over glowing skin"
-msgstr "قطّارة سيروم فوق بشرة مشرقة"
-
-#: template-parts/home/inspired.php:22
-msgid "Woman cleansing her face with cotton pads"
-msgstr "امرأة تنظّف وجهها بالقطن"
-
 #: template-parts/home/inspired.php:25
 #: template-parts/home/skincare-year.php:21
 msgid "We believe that glowing skin is more than just a beauty standard. It is a reflection of self-care, confidence and well-being. Our mission is to offer skincare that nourishes your skin with the purest ingredients."
@@ -250,29 +230,9 @@ msgstr "العناية بالبشرة %s"
 msgid "Guides for different skin types (oily, dry, combination) and routines for morning and night."
 msgstr "أدلة لكل نوع بشرة (دهنية، جافة، مختلطة) وروتين للصباح والمساء."
 
-#: template-parts/home/skincare-year.php:25
-msgid "Close-up of cream on a cheek"
-msgstr "كريم على الخد عن قرب"
-
-#: template-parts/home/skincare-year.php:27
-msgid "A hand holding a bottle"
-msgstr "يد تحمل قارورة"
-
 #: template-parts/home/skincare-year.php:28
 msgid "In-depth reviews of popular products, including pros, cons and personal experiences."
 msgstr "مراجعات مفصّلة لأشهر المنتجات: المزايا والعيوب والتجارب الشخصية."
-
-#: template-parts/home/skincare-year.php:30
-msgid "A jar held in a hand"
-msgstr "علبة في اليد"
-
-#: template-parts/home/skincare-year.php:31
-msgid "Serum being dropped onto skin"
-msgstr "قطرة سيروم على البشرة"
-
-#: template-parts/home/tips.php:25
-msgid "Woman smiling and touching her face"
-msgstr "امرأة مبتسمة تلمس وجهها"
 
 #: template-parts/home/tips.php:30
 msgid "Seasonal"
@@ -359,3 +319,59 @@ msgstr "الكل"
 #: woocommerce/content-single-product.php:41
 msgid "You may also like"
 msgstr "قد يعجبك أيضًا"
+
+#: footer.php:122
+msgid "Cookies"
+msgstr "ملفات تعريف الارتباط"
+
+#: footer.php:124
+msgid "We only use the cookies the shop needs to work: your bag and your language."
+msgstr "نستعمل فقط ملفات تعريف الارتباط الضرورية للمتجر: سلّتك ولغتك."
+
+#: footer.php:126
+msgid "Learn more"
+msgstr "اعرف المزيد"
+
+#: footer.php:129
+msgid "OK"
+msgstr "حسنًا"
+
+#: template-parts/home/closing.php:13
+msgid "Woman relaxing with a cream mask on her face"
+msgstr "امرأة تسترخي وعلى وجهها قناع كريمي"
+
+#: template-parts/home/hero.php:22
+msgid "Woman with a face mask holding half an avocado"
+msgstr "امرأة بقناع للوجه تمسك نصف حبّة أفوكادو"
+
+#: template-parts/home/hero.php:39
+msgid "A white serum bottle on marble"
+msgstr "قارورة سيروم بيضاء على الرخام"
+
+#: template-parts/home/inspired.php:19
+msgid "Serum dropped onto the back of a hand"
+msgstr "قطرة سيروم على ظهر اليد"
+
+#: template-parts/home/inspired.php:22
+msgid "Towel, brush and soap laid out for a skincare routine"
+msgstr "منشفة وفرشاة وصابون محضّرة لروتين العناية"
+
+#: template-parts/home/skincare-year.php:25
+msgid "An amber serum bottle in the sun"
+msgstr "قارورة سيروم كهرمانية تحت الشمس"
+
+#: template-parts/home/skincare-year.php:27
+msgid "A hand holding a small dropper bottle"
+msgstr "يد تمسك قارورة صغيرة بقطّارة"
+
+#: template-parts/home/skincare-year.php:30
+msgid "Face oil on a wooden tray with eucalyptus"
+msgstr "زيت للوجه على صينية خشبية مع الأوكالبتوس"
+
+#: template-parts/home/skincare-year.php:31
+msgid "Oil dropped from a bottle into a palm"
+msgstr "زيت يُسكب من قارورة في راحة اليد"
+
+#: template-parts/home/tips.php:25
+msgid "A clay mask brushed onto a woman’s face"
+msgstr "قناع من الطين يُوضع بالفرشاة على وجه امرأة"

@@ -1,4 +1,3 @@
-# This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
 "Project-Id-Version: Shop Child 0.1.0\n"
@@ -6,12 +5,12 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
-"Language: fr_FR\n"
-"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-11-20T15:58:05+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Language: fr_FR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: shop-child\n"
 
@@ -47,49 +46,50 @@ msgstr "Cette page n’existe plus. Faites plutôt un tour dans la boutique."
 msgid "Go to the shop"
 msgstr "Aller à la boutique"
 
-#: footer.php:19
+#: footer.php:27
 msgid "Don't let misinformation steer you wrong. We separate fact from fiction to help you understand what really works for your skin."
 msgstr "Ne vous laissez pas égarer par les idées reçues. Nous démêlons le vrai du faux pour vous aider à comprendre ce qui marche vraiment pour votre peau."
 
-#: footer.php:24
+#: footer.php:32
 #: header.php:79
-#: inc/template-functions.php:224
+#: inc/template-functions.php:226
+#: inc/woocommerce.php:91
 msgid "Shop"
 msgstr "Boutique"
 
-#: footer.php:27
+#: footer.php:35
 msgid "All products"
 msgstr "Tous les produits"
 
-#: footer.php:49
+#: footer.php:57
 msgid "Help"
 msgstr "Aide"
 
-#: footer.php:52
+#: footer.php:60
 msgid "Your bag"
 msgstr "Votre panier"
 
-#: footer.php:53
+#: footer.php:61
 msgid "Checkout"
 msgstr "Commande"
 
-#: footer.php:54
+#: footer.php:62
 msgid "My account"
 msgstr "Mon compte"
 
-#: footer.php:70
+#: footer.php:78
 msgid "Visit us"
 msgstr "Nous trouver"
 
-#: footer.php:72
+#: footer.php:80
 msgid "Sousse, Tunisia"
 msgstr "Sousse, Tunisie"
 
-#: footer.php:75
+#: footer.php:90
 msgid "Cash on delivery, all of Tunisia"
 msgstr "Paiement à la livraison, partout en Tunisie"
 
-#: footer.php:82
+#: footer.php:113
 msgid "Tips for eco-friendly skincare"
 msgstr "Conseils pour des soins éco-responsables"
 
@@ -127,7 +127,7 @@ msgid "Menu"
 msgstr "Menu"
 
 #: header.php:78
-#: inc/template-functions.php:222
+#: inc/template-functions.php:224
 msgid "Home"
 msgstr "Accueil"
 
@@ -135,7 +135,7 @@ msgstr "Accueil"
 msgid "Account"
 msgstr "Compte"
 
-#: inc/setup.php:31
+#: inc/setup.php:28
 msgid "Primary menu"
 msgstr "Menu principal"
 
@@ -165,17 +165,9 @@ msgstr "best-sellers"
 msgid "Our promise"
 msgstr "Notre promesse"
 
-#: template-parts/home/closing.php:13
-msgid "A woman holding a skincare jar to her chin"
-msgstr "Une femme tenant un pot de soin contre son menton"
-
 #: template-parts/home/hero.php:20
 msgid "Highlights"
 msgstr "À la une"
-
-#: template-parts/home/hero.php:22
-msgid "Woman smiling and holding a jar of face cream"
-msgstr "Femme souriante tenant un pot de crème visage"
 
 #: template-parts/home/hero.php:24
 msgid "Daily<br>Skincare"
@@ -199,10 +191,6 @@ msgstr "Pour"
 msgid "All skin types"
 msgstr "Tous types de peau"
 
-#: template-parts/home/hero.php:39
-msgid "A hand holding a skincare bottle"
-msgstr "Une main tenant un flacon de soin"
-
 #: template-parts/home/hero.php:48
 msgid "New<br>arrivals"
 msgstr "Nouveautés"
@@ -223,14 +211,6 @@ msgstr "Inspirés par"
 msgid "Nature Driven by Results"
 msgstr "la nature, guidés par les résultats"
 
-#: template-parts/home/inspired.php:19
-msgid "A serum dropper over glowing skin"
-msgstr "Une pipette de sérum au-dessus d’une peau lumineuse"
-
-#: template-parts/home/inspired.php:22
-msgid "Woman cleansing her face with cotton pads"
-msgstr "Femme se démaquillant avec des cotons"
-
 #: template-parts/home/inspired.php:25
 #: template-parts/home/skincare-year.php:21
 msgid "We believe that glowing skin is more than just a beauty standard. It is a reflection of self-care, confidence and well-being. Our mission is to offer skincare that nourishes your skin with the purest ingredients."
@@ -250,29 +230,9 @@ msgstr "Soins %s"
 msgid "Guides for different skin types (oily, dry, combination) and routines for morning and night."
 msgstr "Des guides pour chaque type de peau (grasse, sèche, mixte) et des routines pour le matin et le soir."
 
-#: template-parts/home/skincare-year.php:25
-msgid "Close-up of cream on a cheek"
-msgstr "Gros plan sur de la crème sur une joue"
-
-#: template-parts/home/skincare-year.php:27
-msgid "A hand holding a bottle"
-msgstr "Une main tenant un flacon"
-
 #: template-parts/home/skincare-year.php:28
 msgid "In-depth reviews of popular products, including pros, cons and personal experiences."
 msgstr "Des avis détaillés sur les produits populaires : points forts, points faibles et expériences personnelles."
-
-#: template-parts/home/skincare-year.php:30
-msgid "A jar held in a hand"
-msgstr "Un pot tenu dans la main"
-
-#: template-parts/home/skincare-year.php:31
-msgid "Serum being dropped onto skin"
-msgstr "Une goutte de sérum déposée sur la peau"
-
-#: template-parts/home/tips.php:25
-msgid "Woman smiling and touching her face"
-msgstr "Femme souriante qui touche son visage"
 
 #: template-parts/home/tips.php:30
 msgid "Seasonal"
@@ -355,3 +315,59 @@ msgstr "Tout"
 #: woocommerce/content-single-product.php:41
 msgid "You may also like"
 msgstr "Vous aimerez aussi"
+
+#: footer.php:122
+msgid "Cookies"
+msgstr "Cookies"
+
+#: footer.php:124
+msgid "We only use the cookies the shop needs to work: your bag and your language."
+msgstr "Nous utilisons seulement les cookies nécessaires à la boutique : votre panier et votre langue."
+
+#: footer.php:126
+msgid "Learn more"
+msgstr "En savoir plus"
+
+#: footer.php:129
+msgid "OK"
+msgstr "OK"
+
+#: template-parts/home/closing.php:13
+msgid "Woman relaxing with a cream mask on her face"
+msgstr "Femme qui se détend avec un masque crème sur le visage"
+
+#: template-parts/home/hero.php:22
+msgid "Woman with a face mask holding half an avocado"
+msgstr "Femme avec un masque tenant une moitié d’avocat"
+
+#: template-parts/home/hero.php:39
+msgid "A white serum bottle on marble"
+msgstr "Un flacon de sérum blanc sur du marbre"
+
+#: template-parts/home/inspired.php:19
+msgid "Serum dropped onto the back of a hand"
+msgstr "Une goutte de sérum sur le dos de la main"
+
+#: template-parts/home/inspired.php:22
+msgid "Towel, brush and soap laid out for a skincare routine"
+msgstr "Serviette, brosse et savon préparés pour la routine de soin"
+
+#: template-parts/home/skincare-year.php:25
+msgid "An amber serum bottle in the sun"
+msgstr "Un flacon de sérum ambré au soleil"
+
+#: template-parts/home/skincare-year.php:27
+msgid "A hand holding a small dropper bottle"
+msgstr "Une main tenant un petit flacon compte-gouttes"
+
+#: template-parts/home/skincare-year.php:30
+msgid "Face oil on a wooden tray with eucalyptus"
+msgstr "Huile visage sur un plateau en bois avec de l’eucalyptus"
+
+#: template-parts/home/skincare-year.php:31
+msgid "Oil dropped from a bottle into a palm"
+msgstr "De l’huile versée d’un flacon dans la paume"
+
+#: template-parts/home/tips.php:25
+msgid "A clay mask brushed onto a woman’s face"
+msgstr "Un masque à l’argile appliqué au pinceau sur un visage"
