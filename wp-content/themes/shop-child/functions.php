@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SHOP_CHILD_VERSION', '0.2.0' );
+define( 'SHOP_CHILD_VERSION', '1.0.0' );
 
 require_once get_theme_file_path( 'inc/setup.php' );
 require_once get_theme_file_path( 'inc/template-functions.php' );

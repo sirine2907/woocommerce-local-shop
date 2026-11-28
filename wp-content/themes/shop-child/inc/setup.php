@@ -176,3 +176,6 @@ function shop_child_scripts_to_footer() {
 	}
 }
 add_action( 'wp_enqueue_scripts', 'shop_child_scripts_to_footer', 100 );
+
+// Astra's "back to top" arrow: its styles and script are not loaded (see above), so turn it off.
+add_filter( 'astra_get_option_scroll-to-top-enable', '__return_false' );

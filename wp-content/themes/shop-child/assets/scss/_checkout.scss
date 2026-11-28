@@ -666,6 +666,11 @@ body .woocommerce-error a.button {
 	margin-top: 20px;
 }
 
+// Payment instructions (cash on delivery, bank details) sit above the order table.
+.woocommerce-order-received .woocommerce-order-details {
+	margin-top: 32px;
+}
+
 // Buttons from WordPress blocks (empty bag: "Go to the shop", new products).
 .wp-block-button__link,
 .wc-block-grid__product-add-to-cart .wp-block-button__link {

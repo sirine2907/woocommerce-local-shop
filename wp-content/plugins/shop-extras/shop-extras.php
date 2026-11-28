@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Shop Extras
  * Description:       Extra product fields, Tunisian governorates, default delivery zones and the WooCommerce + Polylang glue.
- * Version:           0.1.0
+ * Version:           1.0.0
  * Requires at least: 6.5
  * Requires PHP:      8.2
  * Requires Plugins:  woocommerce
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SHOP_EXTRAS_VERSION', '0.1.0' );
+define( 'SHOP_EXTRAS_VERSION', '1.0.0' );
 
 require_once __DIR__ . '/includes/phone.php';
 require_once __DIR__ . '/includes/store-contact.php';
