@@ -6,3 +6,7 @@ node_modules/
 vendor/
 *.log
 .DS_Store
+
+# PHPUnit
+.phpunit.result.cache
+.phpunit.cache/
